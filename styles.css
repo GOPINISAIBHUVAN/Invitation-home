@@ -447,6 +447,23 @@ body[data-lang="te"] .title {
   color: var(--muted);
 }
 
+.hero-house-frame {
+  margin: 14px auto 4px;
+  max-width: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--gold-soft);
+  box-shadow: 0 10px 26px rgba(29, 34, 39, 0.16);
+}
+
+.hero-house-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
 .divider {
   display: flex;
   align-items: center;
