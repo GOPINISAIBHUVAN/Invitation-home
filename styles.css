@@ -452,8 +452,14 @@ body[data-lang="te"] .title {
   max-width: 240px;
   border-radius: 16px;
   overflow: hidden;
-  border: 2px solid var(--gold-soft);
-  box-shadow: 0 10px 26px rgba(29, 34, 39, 0.16);
+  border: 2px solid rgba(240, 201, 117, 0.55);
+  box-shadow: 0 10px 26px rgba(29, 34, 39, 0.18), 0 0 18px rgba(240, 201, 117, 0.18);
+  animation: frameGlow 3.6s ease-in-out infinite;
+}
+
+@keyframes frameGlow {
+  0%, 100% { box-shadow: 0 10px 26px rgba(29, 34, 39, 0.18), 0 0 10px rgba(240, 201, 117, 0.12); }
+  50% { box-shadow: 0 14px 32px rgba(29, 34, 39, 0.24), 0 0 24px rgba(240, 201, 117, 0.38); }
 }
 
 .hero-house-photo {
@@ -462,6 +468,85 @@ body[data-lang="te"] .title {
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
+  animation: kenBurns 12s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.07) translateY(-4px); }
+}
+
+/* Staggered element reveal inside active slide */
+.slide.active .invocation,
+.slide.active .eyebrow,
+.slide.active .title,
+.slide.active .subtitle,
+.slide.active .hero-house-frame,
+.slide.active .body-text,
+.slide.active .blessing-line,
+.slide.active .hero-date-pill,
+.slide.active .venue-box,
+.slide.active .btn-row,
+.slide.active .contacts-grid,
+.slide.active .card-footer {
+  animation: slideItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide.active .eyebrow { animation-delay: 0.06s; }
+.slide.active .title { animation-delay: 0.12s; }
+.slide.active .subtitle { animation-delay: 0.18s; }
+.slide.active .hero-house-frame { animation-delay: 0.2s; }
+.slide.active .body-text { animation-delay: 0.26s; }
+.slide.active .blessing-line { animation-delay: 0.32s; }
+.slide.active .hero-date-pill { animation-delay: 0.38s; }
+.slide.active .venue-box { animation-delay: 0.14s; }
+.slide.active .contacts-grid { animation-delay: 0.16s; }
+.slide.active .btn-row { animation-delay: 0.26s; }
+.slide.active .card-footer { animation-delay: 0.34s; }
+
+@keyframes slideItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.time-num.tick {
+  animation: numPop 0.35s ease;
+}
+
+@keyframes numPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.16); color: var(--gold-light); }
+  100% { transform: scale(1); }
+}
+
+/* Click sparkle dots */
+.click-sparkle {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 8px rgba(240, 201, 117, 0.9);
+  pointer-events: none;
+  z-index: 200;
+  animation: sparkleBurst 0.65s ease-out forwards;
+}
+
+@keyframes sparkleBurst {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
+  }
 }
 
 .divider {

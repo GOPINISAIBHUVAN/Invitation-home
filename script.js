@@ -490,8 +490,32 @@ function updateCountdown() {
   document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
   document.getElementById("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
   document.getElementById("cd-mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-  document.getElementById("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+
+  const secsEl = document.getElementById("cd-secs");
+  const newSecs = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+  if (secsEl.textContent !== newSecs) {
+    secsEl.textContent = newSecs;
+    secsEl.classList.remove("tick");
+    void secsEl.offsetWidth;
+    secsEl.classList.add("tick");
+  }
   statusEl.textContent = "";
+}
+
+function spawnSparkles(x, y) {
+  const count = 8;
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement("span");
+    dot.className = "click-sparkle";
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+    const dist = 22 + Math.random() * 28;
+    dot.style.left = `${x}px`;
+    dot.style.top = `${y}px`;
+    dot.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+    dot.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 680);
+  }
 }
 
 function openGoogleCalendar() {
@@ -575,4 +599,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("calendar-btn").addEventListener("click", openGoogleCalendar);
   document.getElementById("share-btn").addEventListener("click", shareInvitation);
+
+  // Subtle golden sparkle burst on tap/click anywhere
+  document.addEventListener("pointerdown", (e) => {
+    spawnSparkles(e.clientX, e.clientY);
+  });
 });
