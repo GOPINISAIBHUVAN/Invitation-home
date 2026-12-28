@@ -27,7 +27,7 @@ const EVENT_CONFIG = {
     en: {
       invocation: "|| Sri Ganeshaya Namah ||",
       eyebrow: "Warmly Inviting You To Our",
-      title: "House Warming Ceremony",
+      title: "Gopini's House Warming Ceremony",
       subtitle: "Gruha Pravesham & Satyanarayana Swamy Vratam",
       hostName: "Sri Gopini Peeru Babu & Smt. Gopini Roja",
       dateDisplay: "Thursday, 18 February 2027",
@@ -99,10 +99,10 @@ const EVENT_CONFIG = {
     te: {
       invocation: "|| శ్రీ గణేశాయ నమః ||",
       eyebrow: "మా నూతన గృహ",
-      title: "గృహ ప్రవేశ ఆహ్వానము",
+      title: "గోపిని వారి గృహ ప్రవేశ ఆహ్వానము",
       subtitle: "శ్రీ సత్యనారాయణ స్వామి వ్రతం & భోజన ప్రసాదం",
-      hostName: "శ్రీ & శ్రీమతి [మీ కుటుంబ పేరు]",
-      dateDisplay: "ఆదివారం, 14 ఫిబ్రవరి 2027",
+      hostName: "శ్రీ గోపిని పీరు బాబు & శ్రీమతి గోపిని రోజా",
+      dateDisplay: "గురువారం, 18 ఫిబ్రవరి 2027",
       muhurthamShort: "ముహూర్తం: ఉదయం 8:30 గం.",
 
       openInvitation: "ఆహ్వానాన్ని తెరవండి",
