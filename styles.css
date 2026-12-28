@@ -161,20 +161,20 @@ body[data-lang="te"] {
 
 .door-left {
   left: 0;
-  border-right: 2px solid var(--gold);
+  border-right: 1px solid rgba(201, 150, 59, 0.45);
   transform-origin: left center;
 }
 
 .door-right {
   right: 0;
-  border-left: 2px solid var(--gold);
+  border-left: 1px solid rgba(201, 150, 59, 0.45);
   transform-origin: right center;
 }
 
 .door-pattern {
   position: absolute;
   inset: 18px;
-  border: 1.5px solid rgba(240, 212, 145, 0.28);
+  border: 1px solid rgba(240, 212, 145, 0.18);
   border-radius: 12px;
   background-image:
     radial-gradient(circle at 50% 50%, rgba(240, 212, 145, 0.08) 1px, transparent 1px);
@@ -193,9 +193,13 @@ body[data-lang="te"] {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 28px 24px;
-  max-width: 440px;
+  padding: 36px 26px;
+  width: min(90vw, 430px);
   color: #fff;
+  background: radial-gradient(circle at top center, rgba(116, 32, 47, 0.98) 0%, rgba(77, 18, 29, 0.98) 100%);
+  border: 1.5px solid rgba(240, 212, 145, 0.5);
+  border-radius: 26px;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(240, 212, 145, 0.08);
   transition: opacity 0.4s ease, transform 0.5s ease;
 }
 
