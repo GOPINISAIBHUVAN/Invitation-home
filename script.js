@@ -3,20 +3,20 @@
  * Edit the details below in one place to customize your invitation!
  */
 const EVENT_CONFIG = {
-  eventStartISO: "2027-02-14T08:30:00+05:30",
-  eventEndISO: "2027-02-14T14:00:00+05:30",
-  mapsUrl: "https://maps.google.com/?q=Hyderabad,Telangana",
+  eventStartISO: "2027-02-18T08:30:00+05:30",
+  eventEndISO: "2027-02-18T14:00:00+05:30",
+  mapsUrl: "https://maps.app.goo.gl/rnBLtcziFdQvqNWh7",
   rsvpWhatsAppNumber: "919876543210",
 
   contacts: [
     {
-      name: { en: "Mr. [Host Name 1]", te: "శ్రీ [హోస్ట్ పేరు 1]" },
+      name: { en: "Sri Gopini Peeru Babu", te: "శ్రీ గోపిని పీరు బాబు" },
       phoneDisplay: "+91 98765 43210",
       phoneHref: "+919876543210",
       waNumber: "919876543210"
     },
     {
-      name: { en: "Mrs. [Host Name 2]", te: "శ్రీమతి [హోస్ట్ పేరు 2]" },
+      name: { en: "Smt. Gopini Roja", te: "శ్రీమతి గోపిని రోజా" },
       phoneDisplay: "+91 91234 56789",
       phoneHref: "+919123456789",
       waNumber: "919123456789"
@@ -29,8 +29,8 @@ const EVENT_CONFIG = {
       eyebrow: "Warmly Inviting You To Our",
       title: "House Warming Ceremony",
       subtitle: "Gruha Pravesham & Satyanarayana Swamy Vratam",
-      hostName: "Mr. & Mrs. [Your Family Name]",
-      dateDisplay: "Sunday, 14 February 2027",
+      hostName: "Sri Gopini Peeru Babu & Smt. Gopini Roja",
+      dateDisplay: "Thursday, 18 February 2027",
       muhurthamShort: "Muhurtham: 8:30 AM",
 
       openInvitation: "Open Invitation",
@@ -86,14 +86,14 @@ const EVENT_CONFIG = {
       callLabel: "Call",
       waLabel: "WhatsApp",
       rsvpWhatsApp: "RSVP on WhatsApp",
-      rsvpMessage: "Hello! We would be happy to attend your House Warming Ceremony on 14 Feb 2027.",
+      rsvpMessage: "Hello! We would be happy to attend the Gopini Family House Warming Ceremony on 18 Feb 2027.",
       shareButton: "Share Invitation",
-      shareTitle: "House Warming Ceremony Invitation",
-      shareText: "You are warmly invited to our House Warming Ceremony! View details here:",
+      shareTitle: "Gopini Family — House Warming Ceremony Invitation",
+      shareText: "You are warmly invited to the Gopini Family House Warming Ceremony! View details here:",
       copiedToast: "Invitation link copied!",
 
       footerWarm: "We eagerly await your gracious presence.",
-      footerFamily: "With warm regards, [Your Family Name]"
+      footerFamily: "With warm regards, Gopini Family"
     },
 
     te: {
@@ -158,14 +158,14 @@ const EVENT_CONFIG = {
       callLabel: "కాల్",
       waLabel: "వాట్సాప్",
       rsvpWhatsApp: "వాట్సాప్ RSVP",
-      rsvpMessage: "నమస్కారం! 14 ఫిబ్రవరి 2027న జరిగే మీ గృహ ప్రవేశ వేడుకకు మేము హాజరవుతున్నాము.",
+      rsvpMessage: "నమస్కారం! 18 ఫిబ్రవరి 2027న జరిగే గోపిని కుటుంబ గృహ ప్రవేశ వేడుకకు మేము హాజరవుతున్నాము.",
       shareButton: "ఆహ్వానం షేర్ చేయండి",
-      shareTitle: "గృహ ప్రవేశ ఆహ్వానము",
-      shareText: "మా గృహ ప్రవేశ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము! వివరాలు ఇక్కడ చూడండి:",
+      shareTitle: "గోపిని కుటుంబం — గృహ ప్రవేశ ఆహ్వానము",
+      shareText: "గోపిని కుటుంబ గృహ ప్రవేశ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము! వివరాలు ఇక్కడ చూడండి:",
       copiedToast: "ఆహ్వాన లింక్ కాపీ చేయబడింది!",
 
       footerWarm: "మీ ఆత్మీయ రాక కోసం ఎదురుచూస్తున్నాము.",
-      footerFamily: "మీ శ్రేయోభిలాషులు, [మీ కుటుంబ పేరు]"
+      footerFamily: "మీ శ్రేయోభిలాషులు, గోపిని కుటుంబం"
     }
   }
 };
