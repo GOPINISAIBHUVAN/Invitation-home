@@ -9,7 +9,7 @@
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="House Warming Ceremony | గృహ ప్రవేశ ఆహ్వానము" />
-  <meta property="og:description" content="Join us with your family to celebrate our new home. Tap to view date, timings & location." />
+  <meta property="og:description" content="Tap to open our animated House Warming invitation with music, timings & location." />
   <meta name="theme-color" content="#6B1D2A" />
 
   <!-- Fonts: English + Telugu -->
@@ -20,139 +20,187 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-lang="en">
-  <!-- Decorative top toranam border -->
-  <div class="toranam-bar" aria-hidden="true"></div>
+  <!-- Background floating petals canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
-  <!-- Floating Language Switcher -->
+  <!-- Floating Controls (Music + Language) -->
   <header class="topbar">
+    <button type="button" id="music-btn" class="music-btn" aria-label="Toggle music" aria-pressed="false">
+      <span class="music-icon" aria-hidden="true">🔇</span>
+      <span class="music-label" data-i18n="musicOff"></span>
+    </button>
+
     <div class="lang-switch" role="group" aria-label="Language switcher">
       <button type="button" class="lang-btn active" data-lang-btn="en">EN</button>
       <button type="button" class="lang-btn" data-lang-btn="te">తెలుగు</button>
     </div>
   </header>
 
-  <main class="page">
-    <!-- Hero / Cover Section -->
-    <section class="card hero reveal">
-      <div class="lotus-mark" aria-hidden="true">
-        <svg viewBox="0 0 80 48" width="72" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M40 6C34 16 32 26 40 36C48 26 46 16 40 6Z" fill="#C9963B" opacity="0.9"/>
-          <path d="M40 36C28 32 20 22 22 12C31 16 36 25 40 36Z" fill="#C9963B" opacity="0.68"/>
-          <path d="M40 36C52 32 60 22 58 12C49 16 44 25 40 36Z" fill="#C9963B" opacity="0.68"/>
-          <path d="M40 36C23 36 11 30 9 22C20 22 30 27 40 36Z" fill="#C9963B" opacity="0.42"/>
-          <path d="M40 36C57 36 69 30 71 22C60 22 50 27 40 36Z" fill="#C9963B" opacity="0.42"/>
-          <circle cx="40" cy="41" r="2.2" fill="#6B1D2A"/>
-          <line x1="20" y1="41" x2="34" y2="41" stroke="#C9963B" stroke-width="1.2"/>
-          <line x1="46" y1="41" x2="60" y2="41" stroke="#C9963B" stroke-width="1.2"/>
+  <!-- Animated Door / Cover Intro -->
+  <div id="cover-overlay" class="cover-overlay">
+    <div class="door door-left" aria-hidden="true">
+      <div class="door-pattern"></div>
+    </div>
+    <div class="door door-right" aria-hidden="true">
+      <div class="door-pattern"></div>
+    </div>
+
+    <div class="cover-content">
+      <div class="toranam-garland" aria-hidden="true">
+        <span>🍃</span><span>🌼</span><span>🍃</span><span>🌼</span><span>🍃</span><span>🌼</span><span>🍃</span>
+      </div>
+
+      <div class="cover-seal">
+        <svg viewBox="0 0 80 48" width="76" height="46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M40 6C34 16 32 26 40 36C48 26 46 16 40 6Z" fill="#E8C270"/>
+          <path d="M40 36C28 32 20 22 22 12C31 16 36 25 40 36Z" fill="#E8C270" opacity="0.78"/>
+          <path d="M40 36C52 32 60 22 58 12C49 16 44 25 40 36Z" fill="#E8C270" opacity="0.78"/>
+          <path d="M40 36C23 36 11 30 9 22C20 22 30 27 40 36Z" fill="#E8C270" opacity="0.48"/>
+          <path d="M40 36C57 36 69 30 71 22C60 22 50 27 40 36Z" fill="#E8C270" opacity="0.48"/>
+          <circle cx="40" cy="41" r="2.5" fill="#F7E4B5"/>
         </svg>
       </div>
 
-      <p class="invocation" data-i18n="invocation"></p>
-      <p class="eyebrow" data-i18n="eyebrow"></p>
-      <h1 class="title" data-i18n="title"></h1>
-      <p class="subtitle" data-i18n="subtitle"></p>
+      <p class="cover-invocation" data-i18n="invocation"></p>
+      <p class="cover-eyebrow" data-i18n="eyebrow"></p>
+      <h1 class="cover-title" data-i18n="title"></h1>
+      <p class="cover-host" data-i18n="hostName"></p>
 
-      <div class="divider" aria-hidden="true"><span></span>◆<span></span></div>
+      <button type="button" id="open-invite-btn" class="open-btn">
+        <span data-i18n="openInvitation"></span>
+        <span aria-hidden="true">✨</span>
+      </button>
+      <p class="cover-hint" data-i18n="musicHint"></p>
+    </div>
+  </div>
 
-      <p class="host-label" data-i18n="hostLabel"></p>
-      <p class="host-name" data-i18n="hostName"></p>
+  <!-- Multi-Slide Animated Invitation Deck -->
+  <main class="deck-wrap" id="deck-wrap" aria-hidden="true">
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
 
-      <div class="hero-date-pill">
-        <span data-i18n="dateDisplay"></span>
-        <span class="dot">•</span>
-        <span data-i18n="muhurthamShort"></span>
-      </div>
+    <div class="slides-viewport">
+      <!-- Slide 1: Welcome & Blessings -->
+      <section class="slide active" data-slide="0">
+        <div class="card hero-card shimmer">
+          <div class="corner tl" aria-hidden="true"></div>
+          <div class="corner tr" aria-hidden="true"></div>
+          <div class="corner bl" aria-hidden="true"></div>
+          <div class="corner br" aria-hidden="true"></div>
 
-      <a href="#countdown" class="scroll-cue" data-i18n="scrollCue"></a>
-    </section>
+          <p class="invocation" data-i18n="invocation"></p>
+          <p class="eyebrow" data-i18n="welcomeHeading"></p>
+          <h2 class="title" data-i18n="title"></h2>
+          <p class="subtitle" data-i18n="subtitle"></p>
 
-    <!-- Welcome Message -->
-    <section class="card section reveal">
-      <h2 class="section-title" data-i18n="welcomeHeading"></h2>
-      <p class="body-text" data-i18n="welcomeMessage"></p>
-      <p class="blessing-line" data-i18n="blessingLine"></p>
-    </section>
+          <div class="divider" aria-hidden="true"><span></span>◆<span></span></div>
 
-    <!-- Live Countdown -->
-    <section id="countdown" class="card section countdown-card reveal">
-      <h2 class="section-title" data-i18n="countdownHeading"></h2>
-      <div class="countdown-grid" aria-live="polite">
-        <div class="time-box">
-          <span class="time-num" id="cd-days">--</span>
-          <span class="time-lbl" data-i18n="days"></span>
+          <p class="body-text" data-i18n="welcomeMessage"></p>
+          <p class="blessing-line" data-i18n="blessingLine"></p>
+
+          <div class="hero-date-pill">
+            <span data-i18n="dateDisplay"></span>
+            <span class="dot">•</span>
+            <span data-i18n="muhurthamShort"></span>
+          </div>
         </div>
-        <div class="time-box">
-          <span class="time-num" id="cd-hours">--</span>
-          <span class="time-lbl" data-i18n="hours"></span>
+      </section>
+
+      <!-- Slide 2: Muhurtham Countdown -->
+      <section class="slide" data-slide="1">
+        <div class="card countdown-card shimmer">
+          <div class="pulse-ring" aria-hidden="true"></div>
+          <p class="eyebrow light" data-i18n="eyebrow"></p>
+          <h2 class="section-title light" data-i18n="countdownHeading"></h2>
+
+          <div class="countdown-grid" aria-live="polite">
+            <div class="time-box">
+              <span class="time-num" id="cd-days">--</span>
+              <span class="time-lbl" data-i18n="days"></span>
+            </div>
+            <div class="time-box">
+              <span class="time-num" id="cd-hours">--</span>
+              <span class="time-lbl" data-i18n="hours"></span>
+            </div>
+            <div class="time-box">
+              <span class="time-num" id="cd-mins">--</span>
+              <span class="time-lbl" data-i18n="minutes"></span>
+            </div>
+            <div class="time-box">
+              <span class="time-num" id="cd-secs">--</span>
+              <span class="time-lbl" data-i18n="seconds"></span>
+            </div>
+          </div>
+
+          <p class="countdown-date" data-i18n="dateDisplay"></p>
+          <p class="countdown-note" id="cd-status"></p>
         </div>
-        <div class="time-box">
-          <span class="time-num" id="cd-mins">--</span>
-          <span class="time-lbl" data-i18n="minutes"></span>
+      </section>
+
+      <!-- Slide 3: Event Schedule -->
+      <section class="slide" data-slide="2">
+        <div class="card shimmer">
+          <h2 class="section-title" data-i18n="scheduleHeading"></h2>
+          <div class="schedule-list" id="schedule-list"></div>
         </div>
-        <div class="time-box">
-          <span class="time-num" id="cd-secs">--</span>
-          <span class="time-lbl" data-i18n="seconds"></span>
+      </section>
+
+      <!-- Slide 4: Venue & Directions -->
+      <section class="slide" data-slide="3">
+        <div class="card shimmer">
+          <div class="pin-bounce" aria-hidden="true">📍</div>
+          <h2 class="section-title" data-i18n="venueHeading"></h2>
+          <div class="venue-box">
+            <p class="venue-name" data-i18n="venueName"></p>
+            <p class="venue-address" data-i18n="venueAddress"></p>
+            <p class="venue-landmark" data-i18n="venueLandmark"></p>
+          </div>
+          <div class="btn-row">
+            <a id="maps-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">🗺️</span>
+              <span data-i18n="openMaps"></span>
+            </a>
+            <button type="button" id="calendar-btn" class="btn btn-outline">
+              <span aria-hidden="true">📅</span>
+              <span data-i18n="addToCalendar"></span>
+            </button>
+          </div>
         </div>
-      </div>
-      <p class="countdown-note" id="cd-status"></p>
-    </section>
+      </section>
 
-    <!-- Event Schedule -->
-    <section class="card section reveal">
-      <h2 class="section-title" data-i18n="scheduleHeading"></h2>
-      <div class="schedule-list" id="schedule-list"></div>
-    </section>
+      <!-- Slide 5: Contact, RSVP & Share -->
+      <section class="slide" data-slide="4">
+        <div class="card shimmer">
+          <h2 class="section-title" data-i18n="contactHeading"></h2>
+          <p class="body-text compact" data-i18n="contactNote"></p>
+          <div class="contacts-grid" id="contacts-grid"></div>
 
-    <!-- Venue & Directions -->
-    <section class="card section reveal">
-      <h2 class="section-title" data-i18n="venueHeading"></h2>
-      <div class="venue-box">
-        <p class="venue-name" data-i18n="venueName"></p>
-        <p class="venue-address" data-i18n="venueAddress"></p>
-        <p class="venue-landmark" data-i18n="venueLandmark"></p>
-      </div>
-      <div class="btn-row">
-        <a id="maps-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">📍</span>
-          <span data-i18n="openMaps"></span>
-        </a>
-        <button type="button" id="calendar-btn" class="btn btn-outline">
-          <span aria-hidden="true">📅</span>
-          <span data-i18n="addToCalendar"></span>
-        </button>
-      </div>
-    </section>
+          <div class="btn-row">
+            <a id="rsvp-btn" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">💬</span>
+              <span data-i18n="rsvpWhatsApp"></span>
+            </a>
+            <button type="button" id="share-btn" class="btn btn-primary">
+              <span aria-hidden="true">🔗</span>
+              <span data-i18n="shareButton"></span>
+            </button>
+          </div>
 
-    <!-- Contacts & RSVP -->
-    <section class="card section reveal">
-      <h2 class="section-title" data-i18n="contactHeading"></h2>
-      <p class="body-text compact" data-i18n="contactNote"></p>
-      <div class="contacts-grid" id="contacts-grid"></div>
-      <div class="btn-row center">
-        <a id="rsvp-btn" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">💬</span>
-          <span data-i18n="rsvpWhatsApp"></span>
-        </a>
-      </div>
-    </section>
+          <footer class="card-footer">
+            <p class="footer-warm" data-i18n="footerWarm"></p>
+            <p class="footer-family" data-i18n="footerFamily"></p>
+          </footer>
+        </div>
+      </section>
+    </div>
 
-    <!-- Share Card -->
-    <section class="card section share-card reveal">
-      <h2 class="section-title" data-i18n="shareHeading"></h2>
-      <p class="body-text compact" data-i18n="shareNote"></p>
-      <div class="btn-row center">
-        <button type="button" id="share-btn" class="btn btn-primary">
-          <span aria-hidden="true">🔗</span>
-          <span data-i18n="shareButton"></span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <p class="footer-warm" data-i18n="footerWarm"></p>
-      <p class="footer-family" data-i18n="footerFamily"></p>
-    </footer>
+    <!-- Bottom Slide Navigation -->
+    <nav class="deck-nav" aria-label="Invitation pages">
+      <button type="button" id="prev-btn" class="nav-btn" data-i18n="prevBtn"></button>
+      <div class="dots" id="dots" role="tablist" aria-label="Page indicators"></div>
+      <button type="button" id="next-btn" class="nav-btn primary" data-i18n="nextBtn"></button>
+    </nav>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
