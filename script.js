@@ -46,7 +46,7 @@ const EVENT_CONFIG = {
       chapterKicker: "A New Chapter Begins",
       creativeHeadline: "Welcome to Our New Home",
       poeticSub: "Built with dreams, filled with warmth — awaiting your presence.",
-      parentsHouseCaption: "Peeru Babu & Roja • Our New Home",
+      parentsHouseCaption: "Peeru Babu & Roja",
 
       welcomeMessage:
         "With the grace of the Almighty and the blessings of our elders, we are delighted to invite you and your family to celebrate the House Warming Ceremony of our new home.",
@@ -127,7 +127,7 @@ const EVENT_CONFIG = {
       chapterKicker: "ఒక శుభారంభం",
       creativeHeadline: "మా నూతన గృహానికి స్వాగతం",
       poeticSub: "కలలతో కట్టిన ఇల్లు... మీ ఆశీస్సులతో నిండే పొదరిల్లు.",
-      parentsHouseCaption: "పీరు బాబు & రోజా • మా కొత్త ఇల్లు",
+      parentsHouseCaption: "పీరు బాబు & రోజా",
 
       welcomeMessage:
         "దైవ కృప మరియు పెద్దల ఆశీస్సులతో, మా నూతన గృహ ప్రవేశ శుభ సందర్భాన్ని పురస్కరించుకుని మిమ్మల్ని, మీ కుటుంబ సభ్యులను సాదరంగా ఆహ్వానిస్తున్నాము.",
