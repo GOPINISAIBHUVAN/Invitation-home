@@ -8,7 +8,7 @@ const EVENT_CONFIG = {
   mapsUrl: "https://maps.app.goo.gl/rnBLtcziFdQvqNWh7",
   rsvpWhatsAppNumber: "919876543210",
   // Optional: paste a short/custom link here (e.g. TinyURL or Vercel URL) to share via the Share button
-  customShareUrl: "",
+  customShareUrl: "https://tinyurl.com/gopini-housewarming",
 
   contacts: [
     {
