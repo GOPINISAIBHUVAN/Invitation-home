@@ -7,6 +7,8 @@ const EVENT_CONFIG = {
   eventEndISO: "2027-02-18T14:00:00+05:30",
   mapsUrl: "https://maps.app.goo.gl/rnBLtcziFdQvqNWh7",
   rsvpWhatsAppNumber: "919876543210",
+  // Optional: paste a short/custom link here (e.g. TinyURL or Vercel URL) to share via the Share button
+  customShareUrl: "",
 
   contacts: [
     {
@@ -674,7 +676,7 @@ function openGoogleCalendar() {
 
 async function shareInvitation() {
   const t = EVENT_CONFIG.i18n[currentLang];
-  const url = window.location.href;
+  const url = EVENT_CONFIG.customShareUrl || window.location.href;
   if (navigator.share) {
     try {
       await navigator.share({ title: t.shareTitle, text: t.shareText, url });
