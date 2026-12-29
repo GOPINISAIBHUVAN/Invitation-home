@@ -40,9 +40,8 @@ const EVENT_CONFIG = {
       lightLampBtn: "Light the Auspicious Lamp",
       lampLitToast: "The Deepam shines bright with your good wishes! 🪔✨",
 
-      fatherKicker: "Warmly Welcoming You",
+      fatherSpeech: "Namaste! Welcome to our morning celebration!",
       scheduleHeading: "Morning Rituals",
-      fatherQuote: "Tap any ritual to highlight it — we await you!",
       schedule: [
         {
           icon: "🪔",
@@ -64,9 +63,9 @@ const EVENT_CONFIG = {
         }
       ],
 
-      venueHeading: "Find Our New Home",
+      venueHeading: "Follow the Road Home",
       venueName: "Gopini Residence",
-      venueGuide: "Tap below to open exact GPS directions right to our front gate, or save the date.",
+      venueGuide: "Tap below for exact GPS directions right to our doorstep, or save the date.",
       openMaps: "Open in Google Maps",
       addToCalendar: "Add to Calendar",
 
@@ -120,9 +119,8 @@ const EVENT_CONFIG = {
       lightLampBtn: "శుభ దీపం వెలిగించండి",
       lampLitToast: "మీ శుభాకాంక్షలతో దీపం వెలుగుతోంది! 🪔✨",
 
-      fatherKicker: "సాదర స్వాగతం",
+      fatherSpeech: "నమస్కారం! వేడుకకు తప్పక విచ్చేయండి!",
       scheduleHeading: "కార్యక్రమ వివరాలు",
-      fatherQuote: "మీ ఆత్మీయ రాక కోసం ఎదురుచూస్తున్నాము!",
       schedule: [
         {
           icon: "🪔",
@@ -720,8 +718,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Interactive Lamp Lighting on Slide 2
   document.getElementById("light-lamp-btn").addEventListener("click", () => {
-    const wrap = document.getElementById("deepam-portrait-wrap");
-    wrap.classList.add("lit");
+    const stage = document.getElementById("deepam-stage");
+    stage.classList.add("lit");
     if (window.triggerPetalBurst) window.triggerPetalBurst();
     FestiveAudio.playTempleBell(1318.5);
     showToast(EVENT_CONFIG.i18n[currentLang].lampLitToast);
@@ -774,6 +772,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Shower Akshinthalu & Wishes button on Slide 5
   document.getElementById("blessings-btn").addEventListener("click", () => {
+    document.getElementById("blessings-stage").classList.add("celebrate");
     if (window.triggerBlessingsShower) window.triggerBlessingsShower();
     FestiveAudio.playTempleBell(1174.66);
     const t = EVENT_CONFIG.i18n[currentLang];

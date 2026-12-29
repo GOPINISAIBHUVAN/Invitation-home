@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body data-lang="en">
   <!-- Background floating petals & warm golden bokeh canvas -->
@@ -78,7 +78,6 @@
         <span>🍃</span><span>🌼</span><span>🍃</span><span>🌼</span><span>🍃</span><span>🌼</span><span>🍃</span>
       </div>
 
-      <!-- Parents Cameo Medallion greeting guests on the cover -->
       <div class="cover-cameo-wrap">
         <div class="cameo-orbit" aria-hidden="true"></div>
         <div class="cover-cameo">
@@ -132,7 +131,6 @@
           <h2 class="creative-headline" data-i18n="creativeHeadline"></h2>
           <p class="poetic-sub" data-i18n="poeticSub"></p>
 
-          <!-- Centerpiece 3D Motion Frame: Parents in front of their New Home -->
           <div class="hero-stage">
             <figure class="hero-house-frame">
               <img src="assets/parents.jpg?v=5" alt="Sri Gopini Peeru Babu and Smt. Gopini Roja standing in front of their new home" class="hero-house-photo hero-parents-photo" loading="eager" />
@@ -140,7 +138,6 @@
             </figure>
           </div>
 
-          <!-- Animated Diya Divider -->
           <div class="diya-divider" aria-hidden="true">
             <svg class="diya-svg" viewBox="0 0 36 28" width="26" height="20">
               <path class="diya-flame" d="M18 2C15.5 6.5 14.5 9.5 18 12.5C21.5 9.5 20.5 6.5 18 2Z" fill="#F6B93B"/>
@@ -169,16 +166,52 @@
         </div>
       </section>
 
-      <!-- Slide 2: Mother Lighting Deepam + Muhurtham Countdown + Interactive Lamp -->
+      <!-- Slide 2: Mother Glides Across to Light the Animated 5-Wick Kuthuvilakku + Countdown -->
       <section class="slide" data-slide="1">
         <div class="card countdown-card shimmer tilt-card" id="countdown-card">
           <div class="pulse-ring" aria-hidden="true"></div>
 
-          <div class="deepam-portrait-wrap" id="deepam-portrait-wrap">
-            <div class="deepam-halo" aria-hidden="true"></div>
-            <figure class="deepam-portrait">
-              <img src="assets/mother-deepam.jpg" alt="Smt. Gopini Roja lighting the auspicious brass Deepam" loading="eager" />
-            </figure>
+          <div class="motion-stage deepam-stage" id="deepam-stage">
+            <div class="stage-floor-glow" aria-hidden="true"></div>
+            <div class="lamp-aura" aria-hidden="true"></div>
+
+            <!-- Moving Mother Character Sprite -->
+            <div class="char-mover mother-mover">
+              <img src="assets/mother-sprite.png" alt="Smt. Gopini Roja carrying a lit brass lamp" class="char-sprite mother-sprite" />
+              <span class="hand-flame-glow" aria-hidden="true"></span>
+            </div>
+
+            <!-- Animated Multi-Wick Brass Kuthuvilakku Lamp -->
+            <div class="kuthuvilakku-wrap" id="kuthuvilakku-wrap" aria-hidden="true">
+              <svg class="kuthuvilakku-svg" viewBox="0 0 90 140" width="84" height="130">
+                <defs>
+                  <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#B87A1F"/>
+                    <stop offset="45%" stop-color="#FFE082"/>
+                    <stop offset="100%" stop-color="#9A6012"/>
+                  </linearGradient>
+                </defs>
+                <!-- Brass Base & Stem -->
+                <ellipse cx="45" cy="130" rx="24" ry="6" fill="url(#brassGrad)"/>
+                <path d="M27 130 C30 120 38 118 40 112 L50 112 C52 118 60 120 63 130 Z" fill="url(#brassGrad)"/>
+                <rect x="41" y="64" width="8" height="50" rx="3" fill="url(#brassGrad)"/>
+                <ellipse cx="45" cy="88" rx="9" ry="4" fill="#F6C860"/>
+                <!-- Oil Bowl -->
+                <path d="M16 56 Q45 72 74 56 L66 64 Q45 74 24 64 Z" fill="url(#brassGrad)"/>
+                <ellipse cx="45" cy="56" rx="29" ry="6" fill="#C98A2B"/>
+                <!-- Finial -->
+                <path d="M45 20 C39 30 38 42 40 54 L50 54 C52 42 51 30 45 20 Z" fill="url(#brassGrad)"/>
+                <circle cx="45" cy="17" r="3.5" fill="#FFE082"/>
+                <!-- 5 Animated Flames -->
+                <g class="lamp-flames">
+                  <path class="k-flame f1" d="M17 44 C14.5 49 14.5 53 17 55 C19.5 53 19.5 49 17 44 Z" fill="#FFB300"/>
+                  <path class="k-flame f2" d="M29 46 C26.5 51 26.5 55 29 57 C31.5 55 31.5 51 29 46 Z" fill="#FFD54F"/>
+                  <path class="k-flame f3" d="M45 47 C42.5 52 42.5 56 45 58 C47.5 56 47.5 52 45 47 Z" fill="#FFCA28"/>
+                  <path class="k-flame f4" d="M61 46 C58.5 51 58.5 55 61 57 C63.5 55 63.5 51 61 46 Z" fill="#FFD54F"/>
+                  <path class="k-flame f5" d="M73 44 C70.5 49 70.5 53 73 55 C75.5 53 75.5 49 73 44 Z" fill="#FFB300"/>
+                </g>
+              </svg>
+            </div>
           </div>
 
           <h2 class="section-title light" data-i18n="countdownHeading"></h2>
@@ -212,37 +245,72 @@
         </div>
       </section>
 
-      <!-- Slide 3: Father Welcoming + Interactive Auspicious Schedule -->
+      <!-- Slide 3: Father Walks In Greeting Guests + Morning Rituals -->
       <section class="slide" data-slide="2">
         <div class="card shimmer tilt-card">
-          <div class="host-welcome-banner">
-            <figure class="father-medallion">
-              <img src="assets/father-welcome.jpg" alt="Sri Gopini Peeru Babu welcoming with Namaste" loading="eager" />
-            </figure>
-            <div class="host-welcome-text">
-              <p class="banner-kicker" data-i18n="fatherKicker"></p>
-              <h2 class="section-title left-align" data-i18n="scheduleHeading"></h2>
-              <p class="banner-quote" data-i18n="fatherQuote"></p>
+          <div class="motion-stage welcome-stage">
+            <div class="stage-toranam" aria-hidden="true">🍃 🌼 🍃 🌼 🍃 🌼 🍃</div>
+            <div class="walking-path" aria-hidden="true"></div>
+            <div class="floating-speech" data-i18n="fatherSpeech"></div>
+
+            <!-- Moving Father Character Sprite -->
+            <div class="char-mover father-mover">
+              <img src="assets/father-sprite.png" alt="Sri Gopini Peeru Babu walking in with Namaste" class="char-sprite father-sprite" />
             </div>
           </div>
 
+          <h2 class="section-title" data-i18n="scheduleHeading"></h2>
           <div class="schedule-list" id="schedule-list"></div>
         </div>
       </section>
 
-      <!-- Slide 4: Festive Twilight Home & GPS Directions -->
+      <!-- Slide 4: Animated Car Journey Driving Along Road to Gopini Residence -->
       <section class="slide" data-slide="3">
         <div class="card shimmer tilt-card">
           <h2 class="section-title" data-i18n="venueHeading"></h2>
 
-          <figure class="evening-house-frame">
-            <img src="assets/house-evening.jpg" alt="Gopini family new home illuminated for the celebration" loading="eager" />
-            <figcaption class="evening-badge">
-              <span aria-hidden="true">📍</span>
-              <span data-i18n="venueName"></span>
-            </figcaption>
-          </figure>
+          <div class="motion-stage journey-stage">
+            <div class="twinkle-stars" aria-hidden="true">✦ &nbsp;&nbsp; ✧ &nbsp;&nbsp; ✦</div>
 
+            <!-- Dropping Animated GPS Pin above House -->
+            <div class="gps-drop-pin" aria-hidden="true">
+              <span class="pin-pulse"></span>
+              <span class="pin-icon">📍</span>
+            </div>
+
+            <!-- Isolated Architectural House Cutout -->
+            <img src="assets/house-sprite.png" alt="Gopini family modern house" class="stage-house-cutout" />
+
+            <!-- Scenic Road & Driving Car -->
+            <div class="road-strip" aria-hidden="true">
+              <div class="road-dashes"></div>
+            </div>
+            <div class="driving-car" aria-hidden="true">
+              <svg viewBox="0 0 96 44" width="76" height="35">
+                <!-- Headlight Beam -->
+                <polygon points="88,24 128,14 128,36" fill="rgba(255, 224, 130, 0.35)"/>
+                <!-- Car Body -->
+                <path d="M12 28 L16 18 Q20 12 30 12 L58 12 Q68 12 73 20 L86 22 Q90 23 90 28 L90 32 L10 32 Z" fill="#A85A24" stroke="#22262B" stroke-width="1.8"/>
+                <!-- Windows -->
+                <path d="M24 15 L44 15 L44 21 L19 21 Z" fill="#E3EEF8"/>
+                <path d="M48 15 L63 15 L69 21 L48 21 Z" fill="#E3EEF8"/>
+                <!-- Marigold Hood Garland -->
+                <circle cx="80" cy="22" r="2.2" fill="#FFB300"/>
+                <circle cx="84" cy="23" r="2.2" fill="#FF7043"/>
+                <!-- Spinning Wheels -->
+                <g class="wheel w1">
+                  <circle cx="28" cy="33" r="7" fill="#22262B"/>
+                  <circle cx="28" cy="33" r="3" fill="#D6DBE0"/>
+                </g>
+                <g class="wheel w2">
+                  <circle cx="72" cy="33" r="7" fill="#22262B"/>
+                  <circle cx="72" cy="33" r="3" fill="#D6DBE0"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <p class="venue-badge-title" data-i18n="venueName"></p>
           <p class="venue-subtext" data-i18n="venueGuide"></p>
 
           <div class="btn-row">
@@ -258,14 +326,40 @@
         </div>
       </section>
 
-      <!-- Slide 5: Interactive Akshinthalu & Blessings Wall (No Contact Details) -->
+      <!-- Slide 5: Animated Butterflies, Entering Parents, Kalasham & Blessings Finale -->
       <section class="slide" data-slide="4">
         <div class="card shimmer tilt-card">
           <h2 class="section-title" data-i18n="blessingsHeading"></h2>
 
-          <figure class="puja-frame">
-            <img src="assets/akshinthalu-puja.jpg" alt="Traditional Telugu Kalasham, Akshinthalu and Diyas" loading="eager" />
-          </figure>
+          <div class="motion-stage blessings-stage" id="blessings-stage">
+            <!-- Flying Animated Golden Butterflies -->
+            <div class="flying-butterfly b1" aria-hidden="true">🦋</div>
+            <div class="flying-butterfly b2" aria-hidden="true">✨</div>
+
+            <!-- Mother & Father Entering Joyfully From Left & Right -->
+            <img src="assets/mother-sprite.png" alt="Smt. Gopini Roja" class="finale-char finale-mother" />
+            <img src="assets/father-sprite.png" alt="Sri Gopini Peeru Babu" class="finale-char finale-father" />
+
+            <!-- Animated SVG Sacred Kalasham & Akshinthalu Centerpiece -->
+            <div class="kalasham-center" aria-hidden="true">
+              <div class="rising-sparkles"><span>✦</span><span>🌼</span><span>✦</span></div>
+              <svg viewBox="0 0 110 110" width="96" height="96">
+                <!-- Brass Thali -->
+                <ellipse cx="55" cy="94" rx="44" ry="9" fill="#D49B35" stroke="#8C5C19" stroke-width="1.5"/>
+                <!-- Mango Leaves -->
+                <path d="M55 44 C35 28 24 34 26 48 C36 46 46 46 55 48 Z" fill="#3B873E"/>
+                <path d="M55 44 C75 28 86 34 84 48 C74 46 64 46 55 48 Z" fill="#2E7031"/>
+                <path d="M55 42 C45 20 65 20 55 42 Z" fill="#4CA64C"/>
+                <!-- Sacred Coconut -->
+                <ellipse cx="55" cy="34" rx="13" ry="16" fill="#7D4E2D" stroke="#4D2C16" stroke-width="1.4"/>
+                <circle cx="55" cy="31" r="2.2" fill="#D32F2F"/>
+                <!-- Brass Kalasham Pot -->
+                <path d="M36 52 Q55 56 74 52 C82 68 78 88 55 90 C32 88 28 68 36 52 Z" fill="url(#brassGrad)" stroke="#8C5C19" stroke-width="1.4"/>
+                <ellipse cx="55" cy="51" rx="20" ry="4.5" fill="#FFE082" stroke="#8C5C19" stroke-width="1.2"/>
+                <path d="M40 62 Q55 66 70 62" stroke="#D32F2F" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+          </div>
 
           <p class="body-text compact-wish-prompt" data-i18n="blessingsNote"></p>
 
@@ -303,6 +397,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
