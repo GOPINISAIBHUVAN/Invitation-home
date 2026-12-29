@@ -450,8 +450,8 @@ body[data-lang="te"] .title {
 .hero-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 440px;
+  gap: 8px;
+  max-width: 430px;
   margin: 14px auto 4px;
 }
 
