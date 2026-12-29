@@ -197,15 +197,45 @@ const FestiveAudio = {
   melodyTimer: null,
   isPlaying: false,
   noteIndex: 0,
-  // Peaceful Raga Mohanam / pentatonic notes (Hz)
-  scale: [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 440.0, 392.0, 329.63, 293.66],
+  // Auspicious Raga Hamsadhwani (famous for Vinayaka / Ganapathi prayers)
+  // Notes in Hz (C4 = Sa, D4 = Ri, E4 = Ga, G4 = Pa, B4 = Ni, C5 = Sa', D5 = Ri', E5 = Ga', G5 = Pa')
+  melody: [
+    // Phrase 1: Sa - Ri - Ga - Pa - Ga - Ri - Sa
+    { f: 392.0, d: 0.9, bell: true },
+    { f: 329.63, d: 0.55 },
+    { f: 293.66, d: 0.55 },
+    { f: 261.63, d: 1.15 },
+    // Phrase 2: Sa - Ri - Ga - Pa - Ni - Sa'
+    { f: 293.66, d: 0.5 },
+    { f: 329.63, d: 0.5 },
+    { f: 392.0, d: 0.7 },
+    { f: 493.88, d: 0.65 },
+    { f: 523.25, d: 1.25, bell: true },
+    // Phrase 3: Ni - Pa - Ga - Ri - Ga - Pa
+    { f: 493.88, d: 0.5 },
+    { f: 392.0, d: 0.65 },
+    { f: 329.63, d: 0.5 },
+    { f: 293.66, d: 0.5 },
+    { f: 329.63, d: 0.6 },
+    { f: 392.0, d: 1.1 },
+    // Phrase 4: Pa - Ni - Sa' - Ri' - Sa' - Ni - Pa - Ga - Ri - Sa
+    { f: 493.88, d: 0.55 },
+    { f: 523.25, d: 0.6 },
+    { f: 587.33, d: 0.85, bell: true },
+    { f: 523.25, d: 0.6 },
+    { f: 493.88, d: 0.55 },
+    { f: 392.0, d: 0.65 },
+    { f: 329.63, d: 0.6 },
+    { f: 293.66, d: 0.6 },
+    { f: 261.63, d: 1.6, bell: true }
+  ],
 
   ensureContext() {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AudioCtx();
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = 0.22;
+      this.masterGain.gain.value = 0.24;
       this.masterGain.connect(this.ctx.destination);
     }
     if (this.ctx.state === "suspended") {
@@ -213,7 +243,7 @@ const FestiveAudio = {
     }
   },
 
-  playChime(freq, duration = 2.4, gainPeak = 0.16) {
+  playFluteNote(freq, duration = 0.9, gainPeak = 0.17) {
     if (!this.ctx || !this.masterGain) return;
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
@@ -226,11 +256,12 @@ const FestiveAudio = {
     osc2.frequency.setValueAtTime(freq * 2, now);
 
     const overtoneGain = this.ctx.createGain();
-    overtoneGain.gain.value = 0.18;
+    overtoneGain.gain.value = 0.12;
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.06);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.09);
+    gain.gain.exponentialRampToValueAtTime(gainPeak * 0.7, now + Math.max(0.15, duration * 0.6));
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.45);
 
     osc.connect(gain);
     osc2.connect(overtoneGain);
@@ -239,8 +270,38 @@ const FestiveAudio = {
 
     osc.start(now);
     osc2.start(now);
-    osc.stop(now + duration + 0.05);
-    osc2.stop(now + duration + 0.05);
+    osc.stop(now + duration + 0.5);
+    osc2.stop(now + duration + 0.5);
+  },
+
+  playTempleBell(freq = 1046.5) {
+    if (!this.ctx || !this.masterGain) return;
+    const now = this.ctx.currentTime;
+    [1, 2.0, 2.76].forEach((mult, i) => {
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq * mult, now);
+      const peak = i === 0 ? 0.09 : 0.035;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(peak, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + (i === 0 ? 2.4 : 1.3));
+      osc.connect(g);
+      g.connect(this.masterGain);
+      osc.start(now);
+      osc.stop(now + 2.5);
+    });
+  },
+
+  scheduleNext() {
+    if (!this.isPlaying) return;
+    const step = this.melody[this.noteIndex % this.melody.length];
+    this.noteIndex += 1;
+
+    this.playFluteNote(step.f, step.d, 0.17);
+    if (step.bell) this.playTempleBell(step.f * 2);
+
+    this.melodyTimer = setTimeout(() => this.scheduleNext(), step.d * 1000);
   },
 
   start() {
@@ -251,34 +312,29 @@ const FestiveAudio = {
     }
     if (this.isPlaying) return;
     this.isPlaying = true;
+    this.noteIndex = 0;
 
-    // Soft tanpura-like drone (Sa - Pa)
-    [130.81, 196.0].forEach((freq) => {
+    // Soft tanpura-like drone (Sa - Pa - Sa)
+    [130.81, 196.0, 261.63].forEach((freq, idx) => {
       const osc = this.ctx.createOscillator();
       const g = this.ctx.createGain();
       osc.type = "sine";
       osc.frequency.value = freq;
-      g.gain.value = 0.05;
+      g.gain.value = idx === 2 ? 0.025 : 0.045;
       osc.connect(g);
       g.connect(this.masterGain);
       osc.start();
       this.droneOscs.push({ osc, g });
     });
 
-    // Opening auspicious chime
-    this.playChime(523.25, 2.8, 0.22);
-    this.melodyTimer = setInterval(() => {
-      const note = this.scale[this.noteIndex % this.scale.length];
-      this.noteIndex += 1;
-      this.playChime(note, 2.6, 0.13);
-    }, 1800);
-
+    this.playTempleBell(1046.5);
+    this.scheduleNext();
     updateMusicButton();
   },
 
   stop() {
     this.isPlaying = false;
-    clearInterval(this.melodyTimer);
+    clearTimeout(this.melodyTimer);
     this.melodyTimer = null;
     this.droneOscs.forEach(({ osc }) => {
       try { osc.stop(); } catch {}
