@@ -447,9 +447,17 @@ body[data-lang="te"] .title {
   color: var(--muted);
 }
 
-.hero-house-frame {
+.hero-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 440px;
   margin: 14px auto 4px;
-  max-width: 240px;
+}
+
+.hero-house-frame {
+  margin: 0;
+  width: 100%;
   border-radius: 16px;
   overflow: hidden;
   border: 2px solid rgba(240, 201, 117, 0.55);
@@ -471,6 +479,14 @@ body[data-lang="te"] .title {
   animation: kenBurns 12s ease-in-out infinite alternate;
 }
 
+.hero-parents-photo {
+  object-position: center top;
+}
+
+.hero-gallery .hero-house-frame:nth-child(2) .hero-house-photo {
+  animation-delay: -6s;
+}
+
 @keyframes kenBurns {
   0% { transform: scale(1) translateY(0); }
   100% { transform: scale(1.07) translateY(-4px); }
@@ -481,7 +497,6 @@ body[data-lang="te"] .title {
 .slide.active .eyebrow,
 .slide.active .title,
 .slide.active .subtitle,
-.slide.active .hero-house-frame,
 .slide.active .body-text,
 .slide.active .blessing-line,
 .slide.active .hero-date-pill,
@@ -492,13 +507,20 @@ body[data-lang="te"] .title {
   animation: slideItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.slide.active .hero-gallery .hero-house-frame:nth-child(1) {
+  animation: slideItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both, frameGlow 3.6s ease-in-out 0.75s infinite;
+}
+
+.slide.active .hero-gallery .hero-house-frame:nth-child(2) {
+  animation: slideItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both, frameGlow 3.6s ease-in-out 1.4s infinite;
+}
+
 .slide.active .eyebrow { animation-delay: 0.06s; }
 .slide.active .title { animation-delay: 0.12s; }
 .slide.active .subtitle { animation-delay: 0.18s; }
-.slide.active .hero-house-frame { animation-delay: 0.2s; }
-.slide.active .body-text { animation-delay: 0.26s; }
-.slide.active .blessing-line { animation-delay: 0.32s; }
-.slide.active .hero-date-pill { animation-delay: 0.38s; }
+.slide.active .body-text { animation-delay: 0.32s; }
+.slide.active .blessing-line { animation-delay: 0.38s; }
+.slide.active .hero-date-pill { animation-delay: 0.44s; }
 .slide.active .venue-box { animation-delay: 0.14s; }
 .slide.active .contacts-grid { animation-delay: 0.16s; }
 .slide.active .btn-row { animation-delay: 0.26s; }
