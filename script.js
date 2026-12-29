@@ -30,20 +30,28 @@ const EVENT_CONFIG = {
       title: "Gopini's House Warming Ceremony",
       subtitle: "Gruha Pravesham & Satyanarayana Swamy Vratam",
       hostName: "Sri Gopini Peeru Babu & Smt. Gopini Roja",
+      coverGreeting: "Namaste! You're Invited",
       dateDisplay: "Thursday, 18 February 2027",
       muhurthamShort: "Muhurtham: 8:30 AM",
 
-      openInvitation: "Open Invitation",
-      musicHint: "Tap to open with festive music ✨",
+      openInvitation: "Tap Seal to Open",
+      musicHint: "Tap to unlock 3D doors & devotional music ✨",
       musicOn: "Music On",
       musicOff: "Music Off",
+      storyPlay: "Play Story",
+      storyPause: "Pause Story",
       prevBtn: "← Back",
       nextBtn: "Next →",
 
-      welcomeHeading: "With Blessings & Joy",
+      chapterKicker: "A New Chapter Begins",
+      creativeHeadline: "Welcome to Our New Home",
+      poeticSub: "Built with dreams, filled with warmth — awaiting your presence.",
+      parentsCaption: "Peeru Babu & Roja",
+      houseCaption: "Our New Home",
+
       welcomeMessage:
         "With the grace of the Almighty and the blessings of our elders, we are delighted to invite you and your family to celebrate the House Warming Ceremony of our new home.",
-      blessingLine: "Your presence and blessings will make this occasion truly special.",
+      blessingLine: "Your presence and blessings will make our new beginning truly complete.",
 
       countdownHeading: "Counting Down to the Muhurtham",
       days: "Days",
@@ -81,10 +89,12 @@ const EVENT_CONFIG = {
       openMaps: "Open in Google Maps",
       addToCalendar: "Add to Calendar",
 
-      contactHeading: "Contact & RSVP",
-      contactNote: "Please reach out if you need directions or any assistance.",
+      contactHeading: "Blessings, Contact & RSVP",
+      contactNote: "Reach out anytime for directions, or send your warm blessings below!",
       callLabel: "Call",
       waLabel: "WhatsApp",
+      blessingsBtn: "Shower Blessings",
+      blessingsToast: "Thank you for showering your warm blessings on Gopini Family! 🙏✨",
       rsvpWhatsApp: "RSVP on WhatsApp",
       rsvpMessage: "Hello! We would be happy to attend the Gopini Family House Warming Ceremony on 18 Feb 2027.",
       shareButton: "Share Invitation",
@@ -102,20 +112,28 @@ const EVENT_CONFIG = {
       title: "గోపిని వారి గృహ ప్రవేశ ఆహ్వానము",
       subtitle: "శ్రీ సత్యనారాయణ స్వామి వ్రతం & భోజన ప్రసాదం",
       hostName: "శ్రీ గోపిని పీరు బాబు & శ్రీమతి గోపిని రోజా",
+      coverGreeting: "నమస్కారం! సాదర ఆహ్వానం",
       dateDisplay: "గురువారం, 18 ఫిబ్రవరి 2027",
       muhurthamShort: "ముహూర్తం: ఉదయం 8:30 గం.",
 
-      openInvitation: "ఆహ్వానాన్ని తెరవండి",
-      musicHint: "సంగీతంతో తెరవడానికి నొక్కండి ✨",
+      openInvitation: "ముద్రను నొక్కి తెరవండి",
+      musicHint: "సంగీతం & తలుపుల ఆహ్వానం కోసం నొక్కండి ✨",
       musicOn: "సంగీతం ఆన్",
       musicOff: "సంగీతం ఆఫ్",
+      storyPlay: "కథలా చూడండి",
+      storyPause: "ఆపండి",
       prevBtn: "← వెనుకకు",
       nextBtn: "తదుపరి →",
 
-      welcomeHeading: "శుభాకాంక్షలతో ఆహ్వానం",
+      chapterKicker: "ఒక శుభారంభం",
+      creativeHeadline: "మా నూతన గృహానికి స్వాగతం",
+      poeticSub: "కలలతో కట్టిన ఇల్లు... మీ ఆశీస్సులతో నిండే పొదరిల్లు.",
+      parentsCaption: "పీరు బాబు & రోజా",
+      houseCaption: "మా కొత్త ఇల్లు",
+
       welcomeMessage:
         "దైవ కృప మరియు పెద్దల ఆశీస్సులతో, మా నూతన గృహ ప్రవేశ శుభ సందర్భాన్ని పురస్కరించుకుని మిమ్మల్ని, మీ కుటుంబ సభ్యులను సాదరంగా ఆహ్వానిస్తున్నాము.",
-      blessingLine: "మీ రాక మరియు ఆశీస్సులు ఈ వేడుకకు మరింత శోభను తెస్తాయి.",
+      blessingLine: "మీ రాక మరియు ఆశీస్సులు మా నూతన ఆరంభానికి మరింత శోభను తెస్తాయి.",
 
       countdownHeading: "శుభ ముహూర్తానికి ఇంకా...",
       days: "రోజులు",
@@ -153,10 +171,12 @@ const EVENT_CONFIG = {
       openMaps: "గూగుల్ మ్యాప్స్‌లో చూడండి",
       addToCalendar: "క్యాలెండర్‌లో సేవ్ చేయండి",
 
-      contactHeading: "సంప్రదించాల్సిన నంబర్లు & RSVP",
-      contactNote: "దారి వివరాల కోసం లేదా ఏదైనా సహాయం కోసం సంప్రదించండి.",
+      contactHeading: "ఆశీస్సులు, సంప్రదింపు & RSVP",
+      contactNote: "దారి వివరాల కోసం సంప్రదించండి లేదా మీ శుభాశీస్సులు పంపండి!",
       callLabel: "కాల్",
       waLabel: "వాట్సాప్",
+      blessingsBtn: "అక్షింతలు చల్లండి",
+      blessingsToast: "గోపిని కుటుంబానికి మీ హృదయపూర్వక ఆశీస్సులకు ధన్యవాదాలు! 🙏✨",
       rsvpWhatsApp: "వాట్సాప్ RSVP",
       rsvpMessage: "నమస్కారం! 18 ఫిబ్రవరి 2027న జరిగే గోపిని కుటుంబ గృహ ప్రవేశ వేడుకకు మేము హాజరవుతున్నాము.",
       shareButton: "ఆహ్వానం షేర్ చేయండి",
@@ -183,12 +203,11 @@ function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
 }
 
 /* ===========================
-   Gentle Ambient Festive Music (Web Audio API)
-   No external MP3 needed — works offline & instantly!
+   Vinayaka Devotional Raga Hamsadhwani (Web Audio API)
    =========================== */
 const FestiveAudio = {
   ctx: null,
@@ -197,28 +216,22 @@ const FestiveAudio = {
   melodyTimer: null,
   isPlaying: false,
   noteIndex: 0,
-  // Auspicious Raga Hamsadhwani (famous for Vinayaka / Ganapathi prayers)
-  // Notes in Hz (C4 = Sa, D4 = Ri, E4 = Ga, G4 = Pa, B4 = Ni, C5 = Sa', D5 = Ri', E5 = Ga', G5 = Pa')
   melody: [
-    // Phrase 1: Sa - Ri - Ga - Pa - Ga - Ri - Sa
     { f: 392.0, d: 0.9, bell: true },
     { f: 329.63, d: 0.55 },
     { f: 293.66, d: 0.55 },
     { f: 261.63, d: 1.15 },
-    // Phrase 2: Sa - Ri - Ga - Pa - Ni - Sa'
     { f: 293.66, d: 0.5 },
     { f: 329.63, d: 0.5 },
     { f: 392.0, d: 0.7 },
     { f: 493.88, d: 0.65 },
     { f: 523.25, d: 1.25, bell: true },
-    // Phrase 3: Ni - Pa - Ga - Ri - Ga - Pa
     { f: 493.88, d: 0.5 },
     { f: 392.0, d: 0.65 },
     { f: 329.63, d: 0.5 },
     { f: 293.66, d: 0.5 },
     { f: 329.63, d: 0.6 },
     { f: 392.0, d: 1.1 },
-    // Phrase 4: Pa - Ni - Sa' - Ri' - Sa' - Ni - Pa - Ga - Ri - Sa
     { f: 493.88, d: 0.55 },
     { f: 523.25, d: 0.6 },
     { f: 587.33, d: 0.85, bell: true },
@@ -275,7 +288,11 @@ const FestiveAudio = {
   },
 
   playTempleBell(freq = 1046.5) {
-    if (!this.ctx || !this.masterGain) return;
+    try {
+      this.ensureContext();
+    } catch {
+      return;
+    }
     const now = this.ctx.currentTime;
     [1, 2.0, 2.76].forEach((mult, i) => {
       const osc = this.ctx.createOscillator();
@@ -314,7 +331,6 @@ const FestiveAudio = {
     this.isPlaying = true;
     this.noteIndex = 0;
 
-    // Soft tanpura-like drone (Sa - Pa - Sa)
     [130.81, 196.0, 261.63].forEach((freq, idx) => {
       const osc = this.ctx.createOscillator();
       const g = this.ctx.createGain();
@@ -362,13 +378,14 @@ function updateMusicButton() {
 }
 
 /* ===========================
-   Floating Marigold & Rose Petals Canvas
+   Floating Marigold Petals + Warm Golden Light Motes Canvas
    =========================== */
 function initPetals() {
   const canvas = document.getElementById("petals-canvas");
   const ctx = canvas.getContext("2d");
-  const colors = ["#F4A236", "#E5B95C", "#D96B6B", "#F7E09E", "#C9963B"];
+  const petalColors = ["#F4A236", "#E5B95C", "#D96B6B", "#F7E09E", "#C9963B"];
   let petals = [];
+  let motes = [];
 
   function resize() {
     canvas.width = window.innerWidth;
@@ -379,35 +396,82 @@ function initPetals() {
     return {
       x: Math.random() * canvas.width,
       y: startTop ? -20 : Math.random() * canvas.height,
-      size: 4 + Math.random() * 6,
+      size: 4 + Math.random() * 5.5,
       speedY: 0.7 + Math.random() * 1.1,
       speedX: (Math.random() - 0.5) * 0.8,
       angle: Math.random() * Math.PI * 2,
       spin: (Math.random() - 0.5) * 0.04,
       opacity: 0.35 + Math.random() * 0.4,
-      color: colors[Math.floor(Math.random() * colors.length)]
+      color: petalColors[Math.floor(Math.random() * petalColors.length)]
+    };
+  }
+
+  function createMote() {
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 1.5 + Math.random() * 2.5,
+      speedY: -(0.25 + Math.random() * 0.5),
+      phase: Math.random() * Math.PI * 2
     };
   }
 
   resize();
   window.addEventListener("resize", resize);
-  petals = Array.from({ length: 28 }, () => createPetal(false));
+  petals = Array.from({ length: 24 }, () => createPetal(false));
+  motes = Array.from({ length: 20 }, () => createMote());
 
-  // Extra celebratory burst when doors open
   window.triggerPetalBurst = () => {
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 32; i++) {
       const p = createPetal(true);
-      p.y = canvas.height * 0.25 + (Math.random() - 0.5) * 80;
-      p.speedY = 1.6 + Math.random() * 2;
-      p.speedX = (Math.random() - 0.5) * 3.2;
-      p.opacity = 0.8;
+      p.y = canvas.height * 0.3 + (Math.random() - 0.5) * 110;
+      p.speedY = 1.6 + Math.random() * 2.4;
+      p.speedX = (Math.random() - 0.5) * 4.2;
+      p.opacity = 0.85;
       petals.push(p);
     }
-    if (petals.length > 60) petals = petals.slice(-60);
+    if (petals.length > 72) petals = petals.slice(-72);
+  };
+
+  window.triggerBlessingsShower = () => {
+    const akshinthaluColors = ["#F4C430", "#FFD700", "#FFA500", "#FFE57F", "#E67E22"];
+    for (let i = 0; i < 48; i++) {
+      const p = createPetal(true);
+      p.x = canvas.width * 0.5 + (Math.random() - 0.5) * (canvas.width * 0.7);
+      p.y = canvas.height * 0.12 + Math.random() * 80;
+      p.size = 4 + Math.random() * 5;
+      p.speedY = 1.9 + Math.random() * 2.6;
+      p.speedX = (Math.random() - 0.5) * 4.8;
+      p.opacity = 0.92;
+      p.color = akshinthaluColors[Math.floor(Math.random() * akshinthaluColors.length)];
+      petals.push(p);
+    }
+    if (petals.length > 88) petals = petals.slice(-88);
   };
 
   function tick() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Rising warm LED gold dust motes
+    motes.forEach((m) => {
+      m.y += m.speedY;
+      m.phase += 0.03;
+      if (m.y < -10) {
+        m.y = canvas.height + 10;
+        m.x = Math.random() * canvas.width;
+      }
+      ctx.save();
+      ctx.globalAlpha = 0.25 + Math.sin(m.phase) * 0.2;
+      ctx.fillStyle = "#F0C975";
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = "#F0C975";
+      ctx.beginPath();
+      ctx.arc(m.x + Math.sin(m.phase) * 6, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Floating marigold & rose petals
     petals.forEach((p, idx) => {
       p.y += p.speedY;
       p.x += p.speedX + Math.sin(p.angle) * 0.35;
@@ -423,13 +487,88 @@ function initPetals() {
       ctx.globalAlpha = p.opacity;
       ctx.fillStyle = p.color;
       ctx.beginPath();
-      ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     });
+
     requestAnimationFrame(tick);
   }
   tick();
+}
+
+/* ===========================
+   Story Auto-Play & Segmented Progress Bars
+   =========================== */
+const StoryMode = {
+  isPlaying: false,
+  timer: null,
+  DURATION_MS: 6000,
+
+  start() {
+    this.stop();
+    this.isPlaying = true;
+    this.updateUI();
+    this.scheduleNext();
+  },
+
+  stop() {
+    this.isPlaying = false;
+    clearTimeout(this.timer);
+    this.timer = null;
+    this.updateUI();
+  },
+
+  toggle() {
+    if (this.isPlaying) this.stop();
+    else {
+      if (currentSlide === totalSlides - 1) goToSlide(0, true);
+      this.start();
+    }
+  },
+
+  scheduleNext() {
+    clearTimeout(this.timer);
+    if (!this.isPlaying) return;
+    this.timer = setTimeout(() => {
+      if (!this.isPlaying) return;
+      if (currentSlide < totalSlides - 1) {
+        goToSlide(currentSlide + 1, true);
+        this.scheduleNext();
+      } else {
+        this.stop();
+      }
+    }, this.DURATION_MS);
+  },
+
+  updateUI() {
+    const btn = document.getElementById("story-btn");
+    const icon = btn.querySelector(".story-icon");
+    const label = btn.querySelector(".story-label");
+    const t = EVENT_CONFIG.i18n[currentLang];
+
+    btn.classList.toggle("active-story", this.isPlaying);
+    btn.setAttribute("aria-pressed", String(this.isPlaying));
+    icon.textContent = this.isPlaying ? "⏸" : "▶";
+    label.textContent = this.isPlaying ? t.storyPause : t.storyPlay;
+
+    updateStorySegments();
+  }
+};
+
+function updateStorySegments() {
+  document.querySelectorAll(".story-seg").forEach((seg, i) => {
+    seg.classList.remove("done", "active", "playing-story");
+    if (i < currentSlide) {
+      seg.classList.add("done");
+    } else if (i === currentSlide) {
+      seg.classList.add("active");
+      if (StoryMode.isPlaying) {
+        void seg.offsetWidth; // restart progress animation cleanly
+        seg.classList.add("playing-story");
+      }
+    }
+  });
 }
 
 /* ===========================
@@ -448,7 +587,11 @@ function buildDots() {
   }
 }
 
-function goToSlide(index) {
+function goToSlide(index, fromStoryAuto = false) {
+  if (!fromStoryAuto && StoryMode.isPlaying) {
+    StoryMode.stop();
+  }
+
   const clamped = Math.max(0, Math.min(totalSlides - 1, index));
   currentSlide = clamped;
 
@@ -462,11 +605,31 @@ function goToSlide(index) {
     dot.classList.toggle("active", i === currentSlide);
   });
 
-  document.getElementById("progress-fill").style.width =
-    `${((currentSlide + 1) / totalSlides) * 100}%`;
+  updateStorySegments();
 
   document.getElementById("prev-btn").disabled = currentSlide === 0;
   document.getElementById("next-btn").disabled = currentSlide === totalSlides - 1;
+}
+
+/* ===========================
+   Interactive 3D Card Tilt Parallax
+   =========================== */
+function setupCardTilt() {
+  if (!window.matchMedia("(hover: hover)").matches) return;
+  const viewport = document.querySelector(".slides-viewport");
+  viewport.addEventListener("mousemove", (e) => {
+    const activeCard = document.querySelector(".slide.active .tilt-card");
+    if (!activeCard) return;
+    const rect = activeCard.getBoundingClientRect();
+    const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -4.5;
+    const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 4.5;
+    activeCard.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  });
+  viewport.addEventListener("mouseleave", () => {
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.style.transform = "";
+    });
+  });
 }
 
 /* ===========================
@@ -528,6 +691,7 @@ function applyLanguage(lang) {
     `https://wa.me/${EVENT_CONFIG.rsvpWhatsAppNumber}?text=${encodeURIComponent(t.rsvpMessage)}`;
 
   updateMusicButton();
+  StoryMode.updateUI();
   updateCountdown();
 }
 
@@ -575,6 +739,7 @@ function spawnSparkles(x, y) {
 }
 
 function openGoogleCalendar() {
+  StoryMode.stop();
   const fmt = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
   const t = EVENT_CONFIG.i18n[currentLang];
   const params = new URLSearchParams({
@@ -588,6 +753,7 @@ function openGoogleCalendar() {
 }
 
 async function shareInvitation() {
+  StoryMode.stop();
   const t = EVENT_CONFIG.i18n[currentLang];
   const url = window.location.href;
   if (navigator.share) {
@@ -607,9 +773,10 @@ async function shareInvitation() {
 document.addEventListener("DOMContentLoaded", () => {
   totalSlides = document.querySelectorAll(".slide").length;
   buildDots();
-  goToSlide(0);
+  goToSlide(0, true);
   initPetals();
   applyLanguage(currentLang);
+  setupCardTilt();
   setInterval(updateCountdown, 1000);
 
   // Language toggle
@@ -617,15 +784,24 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.langBtn));
   });
 
-  // Music toggle
+  // Music & Story Mode controls
   document.getElementById("music-btn").addEventListener("click", () => FestiveAudio.toggle());
+  document.getElementById("story-btn").addEventListener("click", () => StoryMode.toggle());
 
-  // Open doors intro
+  // Clickable Story segments
+  document.querySelectorAll(".story-seg").forEach((seg, idx) => {
+    seg.addEventListener("click", () => goToSlide(idx));
+  });
+
+  // Open 3D architectural doors intro
   document.getElementById("open-invite-btn").addEventListener("click", () => {
     document.getElementById("cover-overlay").classList.add("opened");
     document.getElementById("deck-wrap").setAttribute("aria-hidden", "false");
+    document.getElementById("story-btn").classList.remove("hidden");
     if (window.triggerPetalBurst) window.triggerPetalBurst();
     FestiveAudio.start();
+    // Auto-start Story Reel after the 3D door reveal finishes
+    setTimeout(() => StoryMode.start(), 950);
   });
 
   // Navigation buttons
@@ -652,6 +828,14 @@ document.addEventListener("DOMContentLoaded", () => {
       else goToSlide(currentSlide - 1);
     }
   }, { passive: true });
+
+  // Shower Blessings (Akshinthalu) button
+  document.getElementById("blessings-btn").addEventListener("click", () => {
+    StoryMode.stop();
+    if (window.triggerBlessingsShower) window.triggerBlessingsShower();
+    FestiveAudio.playTempleBell(1174.66);
+    showToast(EVENT_CONFIG.i18n[currentLang].blessingsToast);
+  });
 
   document.getElementById("calendar-btn").addEventListener("click", openGoogleCalendar);
   document.getElementById("share-btn").addEventListener("click", shareInvitation);
