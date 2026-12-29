@@ -411,19 +411,19 @@ function initPetals() {
   };
 
   window.triggerBlessingsShower = () => {
-    const akshinthaluColors = ["#F4C430", "#FFD700", "#FFA500", "#FFE57F", "#E67E22"];
-    for (let i = 0; i < 48; i++) {
+    const akshinthaluColors = ["#F4C430", "#FFD700", "#FFA500", "#F7E09E", "#D96B6B"];
+    for (let i = 0; i < 42; i++) {
       const p = createPetal(true);
-      p.x = canvas.width * 0.5 + (Math.random() - 0.5) * (canvas.width * 0.7);
-      p.y = canvas.height * 0.12 + Math.random() * 80;
-      p.size = 4 + Math.random() * 5;
-      p.speedY = 1.9 + Math.random() * 2.6;
-      p.speedX = (Math.random() - 0.5) * 4.8;
-      p.opacity = 0.92;
+      p.x = Math.random() * canvas.width;
+      p.y = -20 - Math.random() * 180;
+      p.size = 3.5 + Math.random() * 4.5;
+      p.speedY = 1.6 + Math.random() * 1.9;
+      p.speedX = (Math.random() - 0.5) * 1.8;
+      p.opacity = 0.78 + Math.random() * 0.18;
       p.color = akshinthaluColors[Math.floor(Math.random() * akshinthaluColors.length)];
       petals.push(p);
     }
-    if (petals.length > 88) petals = petals.slice(-88);
+    if (petals.length > 76) petals = petals.slice(-76);
   };
 
   function tick() {
@@ -777,7 +777,9 @@ document.addEventListener("DOMContentLoaded", () => {
     FestiveAudio.playTempleBell(1174.66);
     const t = EVENT_CONFIG.i18n[currentLang];
     const wish = t.wishes[selectedWishIndex] || "";
-    showToast(`${wish} — ${t.blessingsToast}`);
+    const confirmEl = document.getElementById("blessing-confirm");
+    confirmEl.textContent = `${wish} — ${t.blessingsToast}`;
+    confirmEl.classList.add("visible");
   });
 
   document.getElementById("calendar-btn").addEventListener("click", openGoogleCalendar);
