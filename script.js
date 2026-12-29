@@ -1,29 +1,11 @@
 /**
  * House Warming Ceremony (Gruha Pravesham) Configuration
- * Edit the details below in one place to customize your invitation!
  */
 const EVENT_CONFIG = {
   eventStartISO: "2027-02-18T08:30:00+05:30",
   eventEndISO: "2027-02-18T14:00:00+05:30",
   mapsUrl: "https://maps.app.goo.gl/rnBLtcziFdQvqNWh7",
-  rsvpWhatsAppNumber: "919876543210",
-  // Optional: paste a short/custom link here (e.g. TinyURL or Vercel URL) to share via the Share button
   customShareUrl: "https://tinyurl.com/gopini-housewarming",
-
-  contacts: [
-    {
-      name: { en: "Sri Gopini Peeru Babu", te: "శ్రీ గోపిని పీరు బాబు" },
-      phoneDisplay: "+91 98765 43210",
-      phoneHref: "+919876543210",
-      waNumber: "919876543210"
-    },
-    {
-      name: { en: "Smt. Gopini Roja", te: "శ్రీమతి గోపిని రోజా" },
-      phoneDisplay: "+91 91234 56789",
-      phoneHref: "+919123456789",
-      waNumber: "919123456789"
-    }
-  ],
 
   i18n: {
     en: {
@@ -37,7 +19,6 @@ const EVENT_CONFIG = {
       muhurthamShort: "Muhurtham: 8:30 AM",
 
       openInvitation: "Tap Seal to Open",
-      musicHint: "Tap to unlock 3D doors & devotional music ✨",
       musicOn: "Music On",
       musicOff: "Music Off",
 
@@ -56,8 +37,12 @@ const EVENT_CONFIG = {
       minutes: "Minutes",
       seconds: "Seconds",
       eventStarted: "Today is the auspicious day! We look forward to welcoming you.",
+      lightLampBtn: "Light the Auspicious Lamp",
+      lampLitToast: "The Deepam shines bright with your good wishes! 🪔✨",
 
-      scheduleHeading: "Event Schedule",
+      fatherKicker: "Warmly Welcoming You",
+      scheduleHeading: "Morning Rituals",
+      fatherQuote: "Tap any ritual to highlight it — we await you!",
       schedule: [
         {
           icon: "🪔",
@@ -79,28 +64,28 @@ const EVENT_CONFIG = {
         }
       ],
 
-      venueHeading: "Venue & Directions",
-      venueName: "[Your Home Name / Plot No.]",
-      venueAddress: "House No. XX, Street Name, Locality, City, Telangana - 500001",
-      venueLandmark: "Landmark: Near [Nearest Landmark]",
+      venueHeading: "Find Our New Home",
+      venueName: "Gopini Residence",
+      venueGuide: "Tap below to open exact GPS directions right to our front gate, or save the date.",
       openMaps: "Open in Google Maps",
       addToCalendar: "Add to Calendar",
 
-      contactHeading: "Blessings, Contact & RSVP",
-      contactNote: "Reach out anytime for directions, or send your warm blessings below!",
-      callLabel: "Call",
-      waLabel: "WhatsApp",
-      blessingsBtn: "Shower Blessings",
+      blessingsHeading: "Shower Your Blessings",
+      blessingsNote: "Choose a wish below & tap to shower golden Akshinthalu on our new home:",
+      wishes: [
+        "🏠 Happy New Home!",
+        "🪔 Peace & Prosperity!",
+        "✨ Always Blessed!"
+      ],
+      blessingsBtn: "Shower Akshinthalu",
       blessingsToast: "Thank you for showering your warm blessings on Gopini Family! 🙏✨",
-      rsvpWhatsApp: "RSVP on WhatsApp",
-      rsvpMessage: "Hello! We would be happy to attend the Gopini Family House Warming Ceremony on 18 Feb 2027.",
       shareButton: "Share Invitation",
-      shareTitle: "Gopini Family — House Warming Ceremony Invitation",
-      shareText: "You are warmly invited to the Gopini Family House Warming Ceremony! View details here:",
+      shareTitle: "Gopini's House Warming Ceremony Invitation",
+      shareText: "You are warmly invited to Gopini's House Warming Ceremony! View details here:",
       copiedToast: "Invitation link copied!",
 
       footerWarm: "We eagerly await your gracious presence.",
-      footerFamily: "With warm regards, Gopini Family"
+      footerFamily: "With warm regards, Sri Gopini Peeru Babu & Smt. Gopini Roja"
     },
 
     te: {
@@ -114,7 +99,6 @@ const EVENT_CONFIG = {
       muhurthamShort: "ముహూర్తం: ఉదయం 8:30 గం.",
 
       openInvitation: "ముద్రను నొక్కి తెరవండి",
-      musicHint: "సంగీతం & తలుపుల ఆహ్వానం కోసం నొక్కండి ✨",
       musicOn: "సంగీతం ఆన్",
       musicOff: "సంగీతం ఆఫ్",
 
@@ -133,8 +117,12 @@ const EVENT_CONFIG = {
       minutes: "నిమిషాలు",
       seconds: "సెకన్లు",
       eventStarted: "ఈరోజు శుభ దినం! మిమ్మల్ని స్వాగతించడానికి మేము ఎదురుచూస్తున్నాము.",
+      lightLampBtn: "శుభ దీపం వెలిగించండి",
+      lampLitToast: "మీ శుభాకాంక్షలతో దీపం వెలుగుతోంది! 🪔✨",
 
+      fatherKicker: "సాదర స్వాగతం",
       scheduleHeading: "కార్యక్రమ వివరాలు",
+      fatherQuote: "మీ ఆత్మీయ రాక కోసం ఎదురుచూస్తున్నాము!",
       schedule: [
         {
           icon: "🪔",
@@ -156,28 +144,28 @@ const EVENT_CONFIG = {
         }
       ],
 
-      venueHeading: "వేదిక & దారి వివరాలు",
-      venueName: "[మీ ఇంటి పేరు / ప్లాట్ నం.]",
-      venueAddress: "ఇంటి నం. XX, వీధి పేరు, ప్రాంతం, నగరం, తెలంగాణ - 500001",
-      venueLandmark: "గుర్తు: [సమీప ప్రసిద్ధ ప్రదేశం] దగ్గర",
+      venueHeading: "మా కొత్త ఇంటి దారి",
+      venueName: "గోపిని నివాసం",
+      venueGuide: "మా ఇంటికి ఖచ్చితమైన లొకేషన్ కోసం క్రింది గూగుల్ మ్యాప్స్ బటన్‌ను నొక్కండి.",
       openMaps: "గూగుల్ మ్యాప్స్‌లో చూడండి",
       addToCalendar: "క్యాలెండర్‌లో సేవ్ చేయండి",
 
-      contactHeading: "ఆశీస్సులు, సంప్రదింపు & RSVP",
-      contactNote: "దారి వివరాల కోసం సంప్రదించండి లేదా మీ శుభాశీస్సులు పంపండి!",
-      callLabel: "కాల్",
-      waLabel: "వాట్సాప్",
+      blessingsHeading: "మీ శుభాశీస్సులు పంపండి",
+      blessingsNote: "క్రింది ఆశీస్సును ఎంచుకుని బంగారు అక్షింతలు చల్లండి:",
+      wishes: [
+        "🏠 నూతన గృహ శుభాకాంక్షలు!",
+        "🪔 సుఖశాంతులతో వర్ధిల్లండి!",
+        "✨ సదా శుభం కలుగుగాక!"
+      ],
       blessingsBtn: "అక్షింతలు చల్లండి",
       blessingsToast: "గోపిని కుటుంబానికి మీ హృదయపూర్వక ఆశీస్సులకు ధన్యవాదాలు! 🙏✨",
-      rsvpWhatsApp: "వాట్సాప్ RSVP",
-      rsvpMessage: "నమస్కారం! 18 ఫిబ్రవరి 2027న జరిగే గోపిని కుటుంబ గృహ ప్రవేశ వేడుకకు మేము హాజరవుతున్నాము.",
       shareButton: "ఆహ్వానం షేర్ చేయండి",
-      shareTitle: "గోపిని కుటుంబం — గృహ ప్రవేశ ఆహ్వానము",
-      shareText: "గోపిని కుటుంబ గృహ ప్రవేశ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము! వివరాలు ఇక్కడ చూడండి:",
+      shareTitle: "గోపిని వారి గృహ ప్రవేశ ఆహ్వానము",
+      shareText: "గోపిని వారి గృహ ప్రవేశ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము! వివరాలు ఇక్కడ చూడండి:",
       copiedToast: "ఆహ్వాన లింక్ కాపీ చేయబడింది!",
 
       footerWarm: "మీ ఆత్మీయ రాక కోసం ఎదురుచూస్తున్నాము.",
-      footerFamily: "మీ శ్రేయోభిలాషులు, గోపిని కుటుంబం"
+      footerFamily: "ప్రేమతో — శ్రీ గోపిని పీరు బాబు & శ్రీమతి గోపిని రోజా"
     }
   }
 };
@@ -185,11 +173,10 @@ const EVENT_CONFIG = {
 let currentLang = localStorage.getItem("invite_lang") === "te" ? "te" : "en";
 let currentSlide = 0;
 let totalSlides = 5;
+let selectedWishIndex = 0;
+let highlightedScheduleIndex = 0;
 let toastTimer;
 
-/* ===========================
-   Toast
-   =========================== */
 function showToast(message) {
   const toast = document.getElementById("toast");
   toast.textContent = message;
@@ -444,7 +431,6 @@ function initPetals() {
   function tick() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Rising warm LED gold dust motes
     motes.forEach((m) => {
       m.y += m.speedY;
       m.phase += 0.03;
@@ -463,7 +449,6 @@ function initPetals() {
       ctx.restore();
     });
 
-    // Floating marigold & rose petals
     petals.forEach((p, idx) => {
       p.y += p.speedY;
       p.x += p.speedX + Math.sin(p.angle) * 0.35;
@@ -557,13 +542,14 @@ function setupCardTilt() {
 }
 
 /* ===========================
-   Content Rendering & Language Toggle
+   Dynamic Renders & Language Toggle
    =========================== */
 function renderSchedule(list) {
-  document.getElementById("schedule-list").innerHTML = list
+  const container = document.getElementById("schedule-list");
+  container.innerHTML = list
     .map(
-      (item) => `
-      <div class="schedule-item">
+      (item, idx) => `
+      <div class="schedule-item${idx === highlightedScheduleIndex ? " highlighted" : ""}" data-sched-idx="${idx}">
         <div class="schedule-icon" aria-hidden="true">${item.icon}</div>
         <div>
           <p class="schedule-title">${item.title}</p>
@@ -573,22 +559,35 @@ function renderSchedule(list) {
       </div>`
     )
     .join("");
+
+  container.querySelectorAll(".schedule-item").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      highlightedScheduleIndex = Number(el.dataset.schedIdx);
+      container.querySelectorAll(".schedule-item").forEach((row, idx) => {
+        row.classList.toggle("highlighted", idx === highlightedScheduleIndex);
+      });
+    });
+  });
 }
 
-function renderContacts(t) {
-  document.getElementById("contacts-grid").innerHTML = EVENT_CONFIG.contacts
+function renderWishChips(wishes) {
+  const wrap = document.getElementById("wish-chips");
+  wrap.innerHTML = wishes
     .map(
-      (c) => `
-      <div class="contact-card">
-        <p class="contact-name">${c.name[currentLang]}</p>
-        <p class="contact-phone">${c.phoneDisplay}</p>
-        <div class="contact-actions">
-          <a class="mini-btn" href="tel:${c.phoneHref}">📞 ${t.callLabel}</a>
-          <a class="mini-btn wa" href="https://wa.me/${c.waNumber}" target="_blank" rel="noopener noreferrer">💬 ${t.waLabel}</a>
-        </div>
-      </div>`
+      (text, idx) => `
+      <button type="button" class="wish-chip${idx === selectedWishIndex ? " selected" : ""}" data-wish-idx="${idx}">${text}</button>`
     )
     .join("");
+
+  wrap.querySelectorAll(".wish-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      selectedWishIndex = Number(chip.dataset.wishIdx);
+      wrap.querySelectorAll(".wish-chip").forEach((btn, idx) => {
+        btn.classList.toggle("selected", idx === selectedWishIndex);
+      });
+    });
+  });
 }
 
 function applyLanguage(lang) {
@@ -608,11 +607,9 @@ function applyLanguage(lang) {
   });
 
   renderSchedule(t.schedule);
-  renderContacts(t);
+  renderWishChips(t.wishes);
 
   document.getElementById("maps-link").href = EVENT_CONFIG.mapsUrl;
-  document.getElementById("rsvp-btn").href =
-    `https://wa.me/${EVENT_CONFIG.rsvpWhatsAppNumber}?text=${encodeURIComponent(t.rsvpMessage)}`;
 
   updateMusicButton();
   updateCountdown();
@@ -669,7 +666,7 @@ function openGoogleCalendar() {
     text: `${t.title} — ${t.hostName}`,
     dates: `${fmt(EVENT_CONFIG.eventStartISO)}/${fmt(EVENT_CONFIG.eventEndISO)}`,
     details: `${t.welcomeMessage}\n\n${EVENT_CONFIG.mapsUrl}`,
-    location: `${t.venueName}, ${t.venueAddress}`
+    location: `${t.venueName}`
   });
   window.open(`https://calendar.google.com/calendar/render?${params.toString()}`, "_blank", "noopener");
 }
@@ -713,12 +710,21 @@ document.addEventListener("DOMContentLoaded", () => {
     seg.addEventListener("click", () => goToSlide(idx));
   });
 
-  // Open 3D architectural doors intro (user stays in full control afterwards)
+  // Open 3D architectural doors intro
   document.getElementById("open-invite-btn").addEventListener("click", () => {
     document.getElementById("cover-overlay").classList.add("opened");
     document.getElementById("deck-wrap").setAttribute("aria-hidden", "false");
     if (window.triggerPetalBurst) window.triggerPetalBurst();
     FestiveAudio.start();
+  });
+
+  // Interactive Lamp Lighting on Slide 2
+  document.getElementById("light-lamp-btn").addEventListener("click", () => {
+    const wrap = document.getElementById("deepam-portrait-wrap");
+    wrap.classList.add("lit");
+    if (window.triggerPetalBurst) window.triggerPetalBurst();
+    FestiveAudio.playTempleBell(1318.5);
+    showToast(EVENT_CONFIG.i18n[currentLang].lampLitToast);
   });
 
   // Keyboard navigation
@@ -750,7 +756,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (justSwiped) return;
     const cover = document.getElementById("cover-overlay");
     if (!cover.classList.contains("opened")) return;
-    if (e.target.closest("a, button, .lang-switch, .story-seg, .dot-btn")) return;
+    if (e.target.closest("a, button, .lang-switch, .story-seg, .dot-btn, .schedule-item")) return;
 
     const vw = window.innerWidth;
     const activeCard = document.querySelector(".slide.active .card");
@@ -766,17 +772,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Shower Blessings (Akshinthalu) button
+  // Shower Akshinthalu & Wishes button on Slide 5
   document.getElementById("blessings-btn").addEventListener("click", () => {
     if (window.triggerBlessingsShower) window.triggerBlessingsShower();
     FestiveAudio.playTempleBell(1174.66);
-    showToast(EVENT_CONFIG.i18n[currentLang].blessingsToast);
+    const t = EVENT_CONFIG.i18n[currentLang];
+    const wish = t.wishes[selectedWishIndex] || "";
+    showToast(`${wish} — ${t.blessingsToast}`);
   });
 
   document.getElementById("calendar-btn").addEventListener("click", openGoogleCalendar);
   document.getElementById("share-btn").addEventListener("click", shareInvitation);
 
-  // Subtle golden sparkle burst on tap/click anywhere
+  // Golden sparkle burst on tap/click
   document.addEventListener("pointerdown", (e) => {
     spawnSparkles(e.clientX, e.clientY);
   });

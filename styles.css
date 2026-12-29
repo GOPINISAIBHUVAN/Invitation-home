@@ -10,8 +10,6 @@
   --gold-soft: #d6dbe0;
   --text: #22262b;
   --muted: #5f666f;
-  --whatsapp: #1e7f4f;
-  --whatsapp-dark: #16633d;
   --shadow: 0 18px 42px rgba(29, 34, 39, 0.14);
   --radius: 24px;
 }
@@ -95,17 +93,10 @@ body[data-lang="te"] {
   font-weight: 600;
   color: var(--primary);
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.ctrl-pill.hidden {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-6px);
-}
-
-.ctrl-pill.playing,
-.ctrl-pill.active-story {
+.ctrl-pill.playing {
   background: var(--primary);
   color: #fff;
   border-color: var(--primary);
@@ -144,7 +135,7 @@ body[data-lang="te"] {
 }
 
 /* ======================================
-   3D Architectural Gate & Cameo Overlay
+   3D Architectural Double-Door Cover
    ====================================== */
 .cover-overlay {
   position: fixed;
@@ -199,7 +190,6 @@ body[data-lang="te"] {
   transform-origin: right center;
 }
 
-/* Outer Architectural Door Frame & Recessed Panels */
 .door-frame {
   position: absolute;
   inset: 16px;
@@ -220,7 +210,6 @@ body[data-lang="te"] {
   box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.38);
 }
 
-/* Warm Teak Wood Horizontal Slats matching the house gate */
 .door-teak-band {
   height: 110px;
   border-radius: 6px;
@@ -238,7 +227,6 @@ body[data-lang="te"] {
   opacity: 0.9;
 }
 
-/* Delicate SVG Botanical Leaf Jali Strip near center seam */
 .door-jali {
   position: absolute;
   top: 30px;
@@ -252,7 +240,6 @@ body[data-lang="te"] {
 .door-left .door-jali { right: 24px; }
 .door-right .door-jali { left: 24px; transform: scaleX(-1); }
 
-/* Sleek Vertical Architectural Door Handles */
 .door-handle {
   position: absolute;
   top: 50%;
@@ -290,7 +277,6 @@ body[data-lang="te"] {
   transform: rotateY(104deg) translateX(18%);
 }
 
-/* Golden light burst behind opening doors */
 .center-light-beam {
   position: absolute;
   top: 0;
@@ -310,7 +296,7 @@ body[data-lang="te"] {
   opacity: 0.65;
 }
 
-/* Centered Luxury Cover Card */
+/* Cover Card */
 .cover-content {
   position: relative;
   z-index: 2;
@@ -342,7 +328,6 @@ body[data-lang="te"] {
   50% { transform: translateY(-4px); }
 }
 
-/* Parents Cameo Medallion on Cover */
 .cover-cameo-wrap {
   position: relative;
   width: 112px;
@@ -434,7 +419,6 @@ body[data-lang="te"] .cover-title {
   font-weight: 500;
 }
 
-/* Wax Seal CTA Button */
 .wax-seal-btn {
   position: relative;
   display: inline-flex;
@@ -479,14 +463,8 @@ body[data-lang="te"] .cover-title {
   transform: scale(0.96);
 }
 
-.cover-hint {
-  margin: 12px 0 0;
-  font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.72);
-}
-
 /* ======================================
-   Multi-Slide Animated Deck & Story Bars
+   Multi-Slide Animated Deck
    ====================================== */
 .deck-wrap {
   position: relative;
@@ -523,14 +501,8 @@ body[data-lang="te"] .cover-title {
   background: linear-gradient(90deg, var(--primary), var(--gold));
 }
 
-.story-seg.done .story-seg-fill {
-  width: 100%;
-}
-
-.story-seg.active .story-seg-fill {
-  width: 100%;
-  transition: width 0.35s ease;
-}
+.story-seg.done .story-seg-fill { width: 100%; }
+.story-seg.active .story-seg-fill { width: 100%; transition: width 0.35s ease; }
 
 .slides-viewport {
   position: relative;
@@ -573,7 +545,7 @@ body[data-lang="te"] .cover-title {
   border: 1px solid var(--gold-soft);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 22px 20px;
+  padding: 20px 20px;
   text-align: center;
   position: relative;
   transform-style: preserve-3d;
@@ -612,7 +584,7 @@ body[data-lang="te"] .cover-title {
 .corner.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
 .corner.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
 
-/* Slide 1 Creative Editorial Header */
+/* Slide 1 */
 .chapter-pill {
   display: inline-flex;
   align-items: center;
@@ -650,7 +622,6 @@ body[data-lang="te"] .creative-headline {
   font-style: italic;
 }
 
-/* Unified Centerpiece Photo Frame (Parents in front of their New Home) */
 .hero-stage {
   display: flex;
   justify-content: center;
@@ -682,9 +653,7 @@ body[data-lang="te"] .creative-headline {
   animation: kenBurns 12s ease-in-out infinite alternate;
 }
 
-.hero-parents-photo {
-  object-position: center top;
-}
+.hero-parents-photo { object-position: center top; }
 
 @keyframes kenBurns {
   0% { transform: scale(1) translateY(0); }
@@ -704,12 +673,8 @@ body[data-lang="te"] .creative-headline {
   padding: 4px 8px;
   border-radius: 999px;
   border: 1px solid rgba(240, 201, 117, 0.35);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-/* Animated Diya Divider */
 .diya-divider {
   display: flex;
   align-items: center;
@@ -724,10 +689,7 @@ body[data-lang="te"] .creative-headline {
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
-.diya-diamond {
-  color: var(--gold);
-  font-size: 0.75rem;
-}
+.diya-diamond { color: var(--gold); font-size: 0.75rem; }
 
 .diya-flame {
   transform-origin: 18px 12px;
@@ -765,86 +727,12 @@ body[data-lang="te"] .creative-headline {
 
 .dot { color: var(--gold); }
 
-/* Staggered reveals inside active slide */
-.slide.active .chapter-pill,
-.slide.active .creative-headline,
-.slide.active .poetic-sub,
-.slide.active .diya-divider,
-.slide.active .compact-blessing,
-.slide.active .hero-date-pill,
-.slide.active .eyebrow,
-.slide.active .section-title,
-.slide.active .venue-box,
-.slide.active .btn-row,
-.slide.active .contacts-grid,
-.slide.active .card-footer {
-  animation: slideItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.slide.active .hero-stage .hero-house-frame {
-  animation: slideItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both, frameGlow 3.6s ease-in-out 0.75s infinite;
-}
-
-.slide.active .creative-headline { animation-delay: 0.08s; }
-.slide.active .poetic-sub { animation-delay: 0.14s; }
-.slide.active .diya-divider { animation-delay: 0.3s; }
-.slide.active .compact-blessing { animation-delay: 0.34s; }
-.slide.active .hero-date-pill { animation-delay: 0.4s; }
-.slide.active .venue-box { animation-delay: 0.14s; }
-.slide.active .contacts-grid { animation-delay: 0.16s; }
-.slide.active .btn-row { animation-delay: 0.26s; }
-.slide.active .card-footer { animation-delay: 0.34s; }
-
-@keyframes slideItemIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Shared Section Typography */
-.eyebrow {
-  margin: 0 0 6px;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.eyebrow.light { color: rgba(247, 228, 181, 0.85); }
-
-.section-title {
-  margin: 0 0 12px;
-  font-family: "Playfair Display", "Noto Serif Telugu", serif;
-  font-size: 1.45rem;
-  color: var(--primary);
-}
-
-.section-title.light { color: #f7e4b5; }
-
-.body-text {
-  margin: 0 auto;
-  max-width: 50ch;
-  font-size: 0.94rem;
-}
-
-.body-text.compact {
-  margin-bottom: 14px;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-/* Countdown Slide */
+/* Slide 2: Mother Lighting Deepam + Countdown */
 .countdown-card {
   background: linear-gradient(135deg, #343c45 0%, #1d2227 100%);
   color: #fff;
   border-color: var(--primary-dark);
-  overflow: hidden;
+  padding: 18px 18px;
 }
 
 .pulse-ring {
@@ -865,12 +753,58 @@ body[data-lang="te"] .creative-headline {
   100% { transform: translate(-50%, -50%) scale(1.7); opacity: 0; }
 }
 
+.deepam-portrait-wrap {
+  position: relative;
+  width: 126px;
+  height: 126px;
+  margin: 0 auto 10px;
+}
+
+.deepam-halo {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 201, 117, 0.35), transparent 70%);
+  opacity: 0.45;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.deepam-portrait-wrap.lit .deepam-halo {
+  opacity: 1;
+  transform: scale(1.22);
+  background: radial-gradient(circle, rgba(246, 185, 59, 0.75), rgba(240, 201, 117, 0.18) 60%, transparent 75%);
+}
+
+.deepam-portrait {
+  position: relative;
+  margin: 0;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid rgba(240, 201, 117, 0.7);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.deepam-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: filter 0.45s ease;
+}
+
+.deepam-portrait-wrap.lit .deepam-portrait {
+  border-color: #ffe08a;
+  box-shadow: 0 0 28px rgba(246, 185, 59, 0.65);
+}
+
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  max-width: 440px;
-  margin: 14px auto;
+  gap: 8px;
+  max-width: 420px;
+  margin: 10px auto 12px;
   position: relative;
 }
 
@@ -878,19 +812,17 @@ body[data-lang="te"] .creative-headline {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(247, 228, 181, 0.28);
   border-radius: 14px;
-  padding: 12px 6px;
+  padding: 10px 4px;
 }
 
 .time-num {
   display: block;
-  font-size: clamp(1.35rem, 5vw, 1.9rem);
+  font-size: clamp(1.25rem, 4.6vw, 1.75rem);
   font-weight: 700;
   line-height: 1.15;
 }
 
-.time-num.tick {
-  animation: numPop 0.35s ease;
-}
+.time-num.tick { animation: numPop 0.35s ease; }
 
 @keyframes numPop {
   0% { transform: scale(1); }
@@ -900,35 +832,92 @@ body[data-lang="te"] .creative-headline {
 
 .time-lbl {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: #f0dfb5;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .countdown-date {
-  margin: 4px 0 0;
+  margin: 2px 0 6px;
   font-weight: 600;
+  font-size: 0.92rem;
   color: #f7e4b5;
 }
 
 .countdown-note {
-  margin: 6px 0 0;
-  font-size: 0.86rem;
+  margin: 2px 0 8px;
+  font-size: 0.84rem;
   color: #fff;
 }
 
-.welcome-mini {
-  margin: 12px auto 0;
-  max-width: 46ch;
-  font-size: 0.86rem;
-  color: rgba(255, 255, 255, 0.82);
+.compact-btn {
+  padding: 8px 18px;
+  font-size: 0.84rem;
 }
 
-/* Schedule Slide */
+/* Slide 3: Father Welcome Banner + Interactive Timeline */
+.host-welcome-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--gold-soft);
+  border-radius: 18px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.father-medallion {
+  margin: 0;
+  flex: 0 0 78px;
+  height: 78px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold-light);
+  box-shadow: 0 6px 16px rgba(29, 34, 39, 0.16);
+}
+
+.father-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  transform: scale(1.18);
+}
+
+.host-welcome-text { flex: 1; min-width: 0; }
+
+.banner-kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-family: "Playfair Display", "Noto Serif Telugu", serif;
+  font-size: 1.38rem;
+  color: var(--primary);
+}
+
+.section-title.light { color: #f7e4b5; }
+.section-title.left-align { margin: 2px 0 2px; text-align: left; font-size: 1.25rem; }
+
+.banner-quote {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
 .schedule-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
   text-align: left;
 }
 
@@ -936,88 +925,131 @@ body[data-lang="te"] .creative-headline {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  padding: 14px;
+  padding: 11px 13px;
   border-radius: 14px;
   background: var(--bg);
-  border: 1px solid var(--gold-soft);
+  border: 1.5px solid var(--gold-soft);
   opacity: 0;
   transform: translateY(12px);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
 }
 
-.slide.active .schedule-item {
-  animation: fadeUpItem 0.45s ease forwards;
+.schedule-item.highlighted {
+  border-color: var(--gold);
+  background: #fdf6e9;
+  box-shadow: 0 6px 16px rgba(168, 90, 36, 0.12);
 }
 
-.slide.active .schedule-item:nth-child(2) { animation-delay: 0.12s; }
-.slide.active .schedule-item:nth-child(3) { animation-delay: 0.24s; }
+.slide.active .schedule-item { animation: fadeUpItem 0.45s ease forwards; }
+.slide.active .schedule-item:nth-child(2) { animation-delay: 0.1s; }
+.slide.active .schedule-item:nth-child(3) { animation-delay: 0.2s; }
 
 @keyframes fadeUpItem {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.schedule-icon { font-size: 1.35rem; flex-shrink: 0; }
-.schedule-title { margin: 0; font-weight: 600; color: var(--primary); font-size: 0.98rem; }
-.schedule-time { margin: 2px 0 0; font-size: 0.88rem; font-weight: 600; }
-.schedule-desc { margin: 3px 0 0; font-size: 0.86rem; color: var(--muted); }
+.schedule-icon { font-size: 1.3rem; flex-shrink: 0; }
+.schedule-title { margin: 0; font-weight: 600; color: var(--primary); font-size: 0.94rem; }
+.schedule-time { margin: 1px 0 0; font-size: 0.84rem; font-weight: 600; }
+.schedule-desc { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
 
-/* Venue Slide */
-.pin-bounce {
-  font-size: 2.2rem;
-  margin-bottom: 4px;
-  display: inline-block;
-  animation: pinBounce 1.8s ease-in-out infinite;
+/* Slide 4: Festive Twilight House + GPS */
+.evening-house-frame {
+  position: relative;
+  margin: 0 auto 12px;
+  max-width: 310px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(240, 201, 117, 0.55);
+  box-shadow: 0 12px 28px rgba(29, 34, 39, 0.2);
 }
 
-@keyframes pinBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+.evening-house-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  animation: kenBurns 14s ease-in-out infinite alternate;
 }
 
-.venue-box {
+.evening-badge {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(29, 34, 39, 0.86);
+  backdrop-filter: blur(4px);
+  color: #f7e4b5;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 201, 117, 0.38);
+}
+
+.venue-subtext {
+  margin: 0 auto 14px;
+  max-width: 44ch;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Slide 5: Akshinthalu & Wishes Finale */
+.puja-frame {
+  margin: 0 auto 10px;
+  max-width: 245px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(240, 201, 117, 0.55);
+  box-shadow: 0 10px 24px rgba(29, 34, 39, 0.16);
+}
+
+.puja-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.compact-wish-prompt {
+  margin: 0 auto 10px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.wish-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.wish-chip {
+  border: 1.5px solid var(--gold-soft);
   background: var(--bg);
-  border: 1px solid var(--gold-soft);
-  border-radius: 14px;
-  padding: 18px 16px;
-  margin-bottom: 18px;
-}
-
-.venue-name { margin: 0 0 6px; font-weight: 700; color: var(--primary); font-size: 1.05rem; }
-.venue-address, .venue-landmark { margin: 4px 0 0; font-size: 0.92rem; }
-.venue-landmark { color: var(--muted); font-size: 0.86rem; }
-
-/* Contacts Slide */
-.contacts-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.contact-card {
-  background: var(--bg);
-  border: 1px solid var(--gold-soft);
-  border-radius: 14px;
-  padding: 12px;
-}
-
-.contact-name { margin: 0; font-weight: 600; color: var(--primary); font-size: 0.95rem; }
-.contact-phone { margin: 2px 0 8px; font-size: 0.88rem; color: var(--muted); }
-.contact-actions { display: flex; justify-content: center; gap: 8px; }
-
-.mini-btn {
+  color: var(--primary);
+  font-family: inherit;
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 999px;
-  text-decoration: none;
-  border: 1px solid var(--gold-soft);
-  color: var(--primary);
-  background: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
-.mini-btn.wa {
-  color: var(--whatsapp);
-  border-color: rgba(30, 127, 79, 0.35);
+.wish-chip.selected {
+  background: #fdf3dc;
+  border-color: var(--gold);
+  color: #5d300d;
+  transform: scale(1.03);
 }
 
 /* Buttons */
@@ -1047,24 +1079,59 @@ body[data-lang="te"] .creative-headline {
 .btn:active { transform: scale(0.97); }
 .btn-primary { background: var(--primary); color: #fff; }
 .btn-outline { background: transparent; border-color: var(--primary); color: var(--primary); }
-.btn-whatsapp { background: var(--whatsapp); color: #fff; }
 .btn-gold {
   background: linear-gradient(135deg, #f3d68b 0%, #c9963b 100%);
   color: #2b1506;
 }
 
 .card-footer {
-  margin-top: 16px;
-  padding-top: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid var(--gold-soft);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   color: var(--muted);
 }
 
 .footer-warm { margin: 0 0 2px; color: var(--primary); font-weight: 600; }
 .footer-family { margin: 0; }
 
-/* Subtle left/right screen edge indicators */
+/* Staggered reveals inside active slide */
+.slide.active .chapter-pill,
+.slide.active .creative-headline,
+.slide.active .poetic-sub,
+.slide.active .diya-divider,
+.slide.active .compact-blessing,
+.slide.active .hero-date-pill,
+.slide.active .deepam-portrait-wrap,
+.slide.active .section-title,
+.slide.active .host-welcome-banner,
+.slide.active .evening-house-frame,
+.slide.active .puja-frame,
+.slide.active .venue-subtext,
+.slide.active .wish-chips,
+.slide.active .btn-row,
+.slide.active .card-footer {
+  animation: slideItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide.active .hero-stage .hero-house-frame {
+  animation: slideItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both, frameGlow 3.6s ease-in-out 0.75s infinite;
+}
+
+.slide.active .creative-headline { animation-delay: 0.08s; }
+.slide.active .poetic-sub { animation-delay: 0.14s; }
+.slide.active .diya-divider { animation-delay: 0.3s; }
+.slide.active .compact-blessing { animation-delay: 0.34s; }
+.slide.active .hero-date-pill { animation-delay: 0.4s; }
+.slide.active .btn-row { animation-delay: 0.24s; }
+.slide.active .card-footer { animation-delay: 0.32s; }
+
+@keyframes slideItemIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Edge navigation indicators */
 .edge-cue {
   position: fixed;
   top: 50%;
@@ -1082,14 +1149,14 @@ body[data-lang="te"] .creative-headline {
   opacity: 0.28;
   pointer-events: none;
   user-select: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: opacity 0.25s ease;
 }
 
 .edge-left { left: 8px; }
 .edge-right { right: 8px; }
 .edge-cue.hidden { opacity: 0; }
 
-/* Bottom Dots (No Back/Next buttons) */
+/* Bottom Dots */
 .deck-nav {
   display: flex;
   align-items: center;
@@ -1097,11 +1164,7 @@ body[data-lang="te"] .creative-headline {
   padding-top: 10px;
 }
 
-.dots {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+.dots { display: flex; align-items: center; gap: 8px; }
 
 .dot-btn {
   width: 9px;
@@ -1114,10 +1177,7 @@ body[data-lang="te"] .creative-headline {
   transition: width 0.25s ease, background 0.25s ease;
 }
 
-.dot-btn.active {
-  width: 24px;
-  background: var(--primary);
-}
+.dot-btn.active { width: 24px; background: var(--primary); }
 
 /* Click Sparkle Dots */
 .click-sparkle {
@@ -1133,14 +1193,8 @@ body[data-lang="te"] .creative-headline {
 }
 
 @keyframes sparkleBurst {
-  from {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
-  }
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); }
 }
 
 /* Toast */
@@ -1154,28 +1208,24 @@ body[data-lang="te"] .creative-headline {
   padding: 9px 18px;
   border-radius: 999px;
   font-size: 0.85rem;
+  max-width: 90vw;
+  text-align: center;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
   z-index: 150;
 }
 
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 480px) {
   .card { padding: 16px 13px; }
   .hero-house-frame { max-width: 185px; }
-  .contacts-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-  .contact-card { padding: 10px 8px; }
-  .contact-name { font-size: 0.82rem; }
-  .contact-phone { font-size: 0.76rem; }
-  .mini-btn { padding: 4px 8px; font-size: 0.72rem; }
-  .btn-row { gap: 8px; }
+  .deepam-portrait-wrap, .deepam-portrait { width: 108px; height: 108px; }
+  .father-medallion { flex: 0 0 64px; height: 64px; }
+  .evening-house-frame { max-width: 260px; }
+  .puja-frame { max-width: 210px; }
   .btn { width: 100%; padding: 9px 14px; font-size: 0.84rem; }
-  .card-footer { margin-top: 10px; padding-top: 10px; font-size: 0.78rem; }
   .ctrl-pill { padding: 6px 10px; font-size: 0.74rem; }
   .edge-cue { width: 22px; font-size: 1.6rem; opacity: 0.22; }
   .edge-left { left: 2px; }
