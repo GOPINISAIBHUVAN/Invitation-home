@@ -484,15 +484,6 @@ body[data-lang="te"] .cover-title {
   transition: width 0.35s ease;
 }
 
-.story-seg.active.playing-story .story-seg-fill {
-  animation: storyProgress 6s linear forwards;
-}
-
-@keyframes storyProgress {
-  from { width: 0%; }
-  to { width: 100%; }
-}
-
 .slides-viewport {
   position: relative;
   flex: 1;
@@ -529,7 +520,7 @@ body[data-lang="te"] .cover-title {
 .card {
   width: 100%;
   max-height: 100%;
-  overflow-y: auto;
+  overflow: hidden;
   background: var(--card);
   border: 1px solid var(--gold-soft);
   border-radius: var(--radius);
@@ -1025,37 +1016,37 @@ body[data-lang="te"] .creative-headline {
 .footer-warm { margin: 0 0 2px; color: var(--primary); font-weight: 600; }
 .footer-family { margin: 0; }
 
-/* Bottom Navigation */
+/* Subtle left/right screen edge indicators */
+.edge-cue {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 34px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--primary);
+  opacity: 0.28;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.edge-left { left: 8px; }
+.edge-right { right: 8px; }
+.edge-cue.hidden { opacity: 0; }
+
+/* Bottom Dots (No Back/Next buttons) */
 .deck-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
   padding-top: 10px;
-}
-
-.nav-btn {
-  border: 1.5px solid var(--gold-soft);
-  background: var(--card);
-  color: var(--primary);
-  font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 9px 18px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: opacity 0.2s ease, transform 0.15s ease;
-}
-
-.nav-btn.primary {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #fff;
-}
-
-.nav-btn:disabled {
-  opacity: 0.38;
-  cursor: not-allowed;
 }
 
 .dots {
@@ -1108,7 +1099,7 @@ body[data-lang="te"] .creative-headline {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 70px;
+  bottom: 58px;
   transform: translate(-50%, 14px);
   background: #22262b;
   color: #fff;
@@ -1127,9 +1118,18 @@ body[data-lang="te"] .creative-headline {
 }
 
 @media (max-width: 480px) {
-  .card { padding: 18px 14px; }
-  .hero-house-frame { max-width: 195px; }
-  .btn { width: 100%; }
-  .nav-btn { padding: 8px 14px; font-size: 0.82rem; }
+  .card { padding: 16px 13px; }
+  .hero-house-frame { max-width: 185px; }
+  .contacts-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+  .contact-card { padding: 10px 8px; }
+  .contact-name { font-size: 0.82rem; }
+  .contact-phone { font-size: 0.76rem; }
+  .mini-btn { padding: 4px 8px; font-size: 0.72rem; }
+  .btn-row { gap: 8px; }
+  .btn { width: 100%; padding: 9px 14px; font-size: 0.84rem; }
+  .card-footer { margin-top: 10px; padding-top: 10px; font-size: 0.78rem; }
   .ctrl-pill { padding: 6px 10px; font-size: 0.74rem; }
+  .edge-cue { width: 22px; font-size: 1.6rem; opacity: 0.22; }
+  .edge-left { left: 2px; }
+  .edge-right { right: 2px; }
 }

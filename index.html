@@ -18,23 +18,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body data-lang="en">
   <!-- Background floating petals & warm golden bokeh canvas -->
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
-  <!-- Floating Controls (Music + Story Auto-Play + Language) -->
+  <!-- Floating Controls (Music + Language) -->
   <header class="topbar">
     <div class="topbar-left">
       <button type="button" id="music-btn" class="ctrl-pill" aria-label="Toggle music" aria-pressed="false">
         <span class="music-icon" aria-hidden="true">🔇</span>
         <span class="music-label" data-i18n="musicOff"></span>
-      </button>
-
-      <button type="button" id="story-btn" class="ctrl-pill story-pill hidden" aria-label="Toggle auto-play story" aria-pressed="false">
-        <span class="story-icon" aria-hidden="true">▶</span>
-        <span class="story-label" data-i18n="storyPlay"></span>
       </button>
     </div>
 
@@ -250,16 +245,18 @@
       </section>
     </div>
 
-    <!-- Bottom Slide Navigation -->
+    <!-- Subtle left/right screen edge indicators -->
+    <div class="edge-cue edge-left hidden" id="edge-left" aria-hidden="true">‹</div>
+    <div class="edge-cue edge-right" id="edge-right" aria-hidden="true">›</div>
+
+    <!-- Bottom Slide Dots (No Back/Next buttons) -->
     <nav class="deck-nav" aria-label="Invitation pages">
-      <button type="button" id="prev-btn" class="nav-btn" data-i18n="prevBtn"></button>
       <div class="dots" id="dots" role="tablist" aria-label="Page indicators"></div>
-      <button type="button" id="next-btn" class="nav-btn primary" data-i18n="nextBtn"></button>
     </nav>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

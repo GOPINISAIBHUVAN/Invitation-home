@@ -38,10 +38,6 @@ const EVENT_CONFIG = {
       musicHint: "Tap to unlock 3D doors & devotional music ✨",
       musicOn: "Music On",
       musicOff: "Music Off",
-      storyPlay: "Play Story",
-      storyPause: "Pause Story",
-      prevBtn: "← Back",
-      nextBtn: "Next →",
 
       chapterKicker: "A New Chapter Begins",
       creativeHeadline: "Welcome to Our New Home",
@@ -119,10 +115,6 @@ const EVENT_CONFIG = {
       musicHint: "సంగీతం & తలుపుల ఆహ్వానం కోసం నొక్కండి ✨",
       musicOn: "సంగీతం ఆన్",
       musicOff: "సంగీతం ఆఫ్",
-      storyPlay: "కథలా చూడండి",
-      storyPause: "ఆపండి",
-      prevBtn: "← వెనుకకు",
-      nextBtn: "తదుపరి →",
 
       chapterKicker: "ఒక శుభారంభం",
       creativeHeadline: "మా నూతన గృహానికి స్వాగతం",
@@ -496,82 +488,16 @@ function initPetals() {
 }
 
 /* ===========================
-   Story Auto-Play & Segmented Progress Bars
+   Segmented Progress Bars & Multi-Slide Navigation
    =========================== */
-const StoryMode = {
-  isPlaying: false,
-  timer: null,
-  DURATION_MS: 6000,
-
-  start() {
-    this.stop();
-    this.isPlaying = true;
-    this.updateUI();
-    this.scheduleNext();
-  },
-
-  stop() {
-    this.isPlaying = false;
-    clearTimeout(this.timer);
-    this.timer = null;
-    this.updateUI();
-  },
-
-  toggle() {
-    if (this.isPlaying) this.stop();
-    else {
-      if (currentSlide === totalSlides - 1) goToSlide(0, true);
-      this.start();
-    }
-  },
-
-  scheduleNext() {
-    clearTimeout(this.timer);
-    if (!this.isPlaying) return;
-    this.timer = setTimeout(() => {
-      if (!this.isPlaying) return;
-      if (currentSlide < totalSlides - 1) {
-        goToSlide(currentSlide + 1, true);
-        this.scheduleNext();
-      } else {
-        this.stop();
-      }
-    }, this.DURATION_MS);
-  },
-
-  updateUI() {
-    const btn = document.getElementById("story-btn");
-    const icon = btn.querySelector(".story-icon");
-    const label = btn.querySelector(".story-label");
-    const t = EVENT_CONFIG.i18n[currentLang];
-
-    btn.classList.toggle("active-story", this.isPlaying);
-    btn.setAttribute("aria-pressed", String(this.isPlaying));
-    icon.textContent = this.isPlaying ? "⏸" : "▶";
-    label.textContent = this.isPlaying ? t.storyPause : t.storyPlay;
-
-    updateStorySegments();
-  }
-};
-
 function updateStorySegments() {
   document.querySelectorAll(".story-seg").forEach((seg, i) => {
-    seg.classList.remove("done", "active", "playing-story");
-    if (i < currentSlide) {
-      seg.classList.add("done");
-    } else if (i === currentSlide) {
-      seg.classList.add("active");
-      if (StoryMode.isPlaying) {
-        void seg.offsetWidth; // restart progress animation cleanly
-        seg.classList.add("playing-story");
-      }
-    }
+    seg.classList.remove("done", "active");
+    if (i < currentSlide) seg.classList.add("done");
+    else if (i === currentSlide) seg.classList.add("active");
   });
 }
 
-/* ===========================
-   Multi-Slide Deck Navigation
-   =========================== */
 function buildDots() {
   const dotsWrap = document.getElementById("dots");
   dotsWrap.innerHTML = "";
@@ -585,11 +511,7 @@ function buildDots() {
   }
 }
 
-function goToSlide(index, fromStoryAuto = false) {
-  if (!fromStoryAuto && StoryMode.isPlaying) {
-    StoryMode.stop();
-  }
-
+function goToSlide(index) {
   const clamped = Math.max(0, Math.min(totalSlides - 1, index));
   currentSlide = clamped;
 
@@ -605,8 +527,10 @@ function goToSlide(index, fromStoryAuto = false) {
 
   updateStorySegments();
 
-  document.getElementById("prev-btn").disabled = currentSlide === 0;
-  document.getElementById("next-btn").disabled = currentSlide === totalSlides - 1;
+  const edgeLeft = document.getElementById("edge-left");
+  const edgeRight = document.getElementById("edge-right");
+  if (edgeLeft) edgeLeft.classList.toggle("hidden", currentSlide === 0);
+  if (edgeRight) edgeRight.classList.toggle("hidden", currentSlide === totalSlides - 1);
 }
 
 /* ===========================
@@ -689,7 +613,6 @@ function applyLanguage(lang) {
     `https://wa.me/${EVENT_CONFIG.rsvpWhatsAppNumber}?text=${encodeURIComponent(t.rsvpMessage)}`;
 
   updateMusicButton();
-  StoryMode.updateUI();
   updateCountdown();
 }
 
@@ -737,7 +660,6 @@ function spawnSparkles(x, y) {
 }
 
 function openGoogleCalendar() {
-  StoryMode.stop();
   const fmt = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
   const t = EVENT_CONFIG.i18n[currentLang];
   const params = new URLSearchParams({
@@ -751,7 +673,6 @@ function openGoogleCalendar() {
 }
 
 async function shareInvitation() {
-  StoryMode.stop();
   const t = EVENT_CONFIG.i18n[currentLang];
   const url = window.location.href;
   if (navigator.share) {
@@ -771,7 +692,7 @@ async function shareInvitation() {
 document.addEventListener("DOMContentLoaded", () => {
   totalSlides = document.querySelectorAll(".slide").length;
   buildDots();
-  goToSlide(0, true);
+  goToSlide(0);
   initPetals();
   applyLanguage(currentLang);
   setupCardTilt();
@@ -782,29 +703,21 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.langBtn));
   });
 
-  // Music & Story Mode controls
+  // Music toggle
   document.getElementById("music-btn").addEventListener("click", () => FestiveAudio.toggle());
-  document.getElementById("story-btn").addEventListener("click", () => StoryMode.toggle());
 
   // Clickable Story segments
   document.querySelectorAll(".story-seg").forEach((seg, idx) => {
     seg.addEventListener("click", () => goToSlide(idx));
   });
 
-  // Open 3D architectural doors intro
+  // Open 3D architectural doors intro (user stays in full control afterwards)
   document.getElementById("open-invite-btn").addEventListener("click", () => {
     document.getElementById("cover-overlay").classList.add("opened");
     document.getElementById("deck-wrap").setAttribute("aria-hidden", "false");
-    document.getElementById("story-btn").classList.remove("hidden");
     if (window.triggerPetalBurst) window.triggerPetalBurst();
     FestiveAudio.start();
-    // Auto-start Story Reel after the 3D door reveal finishes
-    setTimeout(() => StoryMode.start(), 950);
   });
-
-  // Navigation buttons
-  document.getElementById("prev-btn").addEventListener("click", () => goToSlide(currentSlide - 1));
-  document.getElementById("next-btn").addEventListener("click", () => goToSlide(currentSlide + 1));
 
   // Keyboard navigation
   document.addEventListener("keydown", (e) => {
@@ -815,6 +728,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Touch swipe navigation
   let touchStartX = 0;
+  let justSwiped = false;
   const viewport = document.querySelector(".slides-viewport");
   viewport.addEventListener("touchstart", (e) => {
     touchStartX = e.changedTouches[0].screenX;
@@ -822,14 +736,36 @@ document.addEventListener("DOMContentLoaded", () => {
   viewport.addEventListener("touchend", (e) => {
     const dx = e.changedTouches[0].screenX - touchStartX;
     if (Math.abs(dx) > 50) {
+      justSwiped = true;
+      setTimeout(() => { justSwiped = false; }, 350);
       if (dx < 0) goToSlide(currentSlide + 1);
       else goToSlide(currentSlide - 1);
     }
   }, { passive: true });
 
+  // Tap/Click on left or right side/end of screen to navigate
+  document.addEventListener("click", (e) => {
+    if (justSwiped) return;
+    const cover = document.getElementById("cover-overlay");
+    if (!cover.classList.contains("opened")) return;
+    if (e.target.closest("a, button, .lang-switch, .story-seg, .dot-btn")) return;
+
+    const vw = window.innerWidth;
+    const activeCard = document.querySelector(".slide.active .card");
+    const rect = activeCard ? activeCard.getBoundingClientRect() : null;
+
+    const isLeftSide = e.clientX <= vw * 0.36 || (rect && e.clientX < rect.left);
+    const isRightSide = e.clientX >= vw * 0.64 || (rect && e.clientX > rect.right);
+
+    if (isLeftSide) {
+      goToSlide(currentSlide - 1);
+    } else if (isRightSide) {
+      goToSlide(currentSlide + 1);
+    }
+  });
+
   // Shower Blessings (Akshinthalu) button
   document.getElementById("blessings-btn").addEventListener("click", () => {
-    StoryMode.stop();
     if (window.triggerBlessingsShower) window.triggerBlessingsShower();
     FestiveAudio.playTempleBell(1174.66);
     showToast(EVENT_CONFIG.i18n[currentLang].blessingsToast);
