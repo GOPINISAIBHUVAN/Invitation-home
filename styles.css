@@ -709,7 +709,7 @@ body[data-lang="te"] .creative-headline { font-family: "Noto Serif Telugu", seri
 
 .deepam-stage {
   height: 150px;
-  background: radial-gradient(circle at 65% 60%, rgba(240, 201, 117, 0.14), rgba(0, 0, 0, 0.22));
+  background: radial-gradient(circle at 60% 55%, rgba(240, 201, 117, 0.12), rgba(0, 0, 0, 0.24));
   border: 1px solid rgba(240, 201, 117, 0.22);
 }
 
@@ -722,89 +722,63 @@ body[data-lang="te"] .creative-headline { font-family: "Noto Serif Telugu", seri
   background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.35));
 }
 
-.lamp-aura {
-  position: absolute;
-  right: 18%;
-  top: 15%;
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 213, 79, 0.28), transparent 70%);
-  transition: transform 0.5s ease, opacity 0.5s ease;
-  opacity: 0.55;
-}
-
-.deepam-stage.lit .lamp-aura {
-  opacity: 1;
-  transform: scale(1.6);
-  background: radial-gradient(circle, rgba(255, 213, 79, 0.75), rgba(240, 201, 117, 0.22) 55%, transparent 75%);
-}
-
 .mother-mover {
   position: absolute;
   bottom: 2px;
-  left: 50%;
-  height: 144px;
-  transform: translateX(-180px);
+  left: -80px;
+  height: 142px;
   opacity: 0;
 }
 
 .slide.active .mother-mover {
-  animation: motherWalkIn 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.slide.active .mother-sprite {
-  animation: walkBob 0.55s ease-in-out 3, gentleIdle 3.2s ease-in-out 1.8s infinite;
+  animation: motherWalkIn 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 @keyframes motherWalkIn {
-  0% { transform: translateX(-210px); opacity: 0; }
-  20% { opacity: 1; }
-  100% { transform: translateX(-96px); opacity: 1; }
-}
-
-@keyframes walkBob {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-5px) rotate(1.5deg); }
-}
-
-@keyframes gentleIdle {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-2px) rotate(1deg); }
-}
-
-.hand-flame-glow {
-  position: absolute;
-  right: 2px;
-  top: 42%;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 224, 130, 0.85), transparent 70%);
-  animation: flameFlicker 1.1s ease-in-out infinite alternate;
+  0% { left: -80px; opacity: 0; }
+  12% { opacity: 1; }
+  100% { left: calc(50% - 104px); opacity: 1; }
 }
 
 .kuthuvilakku-wrap {
   position: absolute;
   bottom: 2px;
+  left: calc(50% + 26px);
+  height: 132px;
+}
+
+.kuthuvilakku-wrap::before {
+  content: "";
+  position: absolute;
+  top: 32%;
   left: 50%;
-  transform: translateX(22px);
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 213, 79, 0.32) 0%, transparent 70%);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: transform 0.6s ease, opacity 0.6s ease;
 }
 
-.k-flame {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: flameFlicker 1.2s ease-in-out infinite alternate;
-  transition: transform 0.4s ease;
+.deepam-stage.lit .kuthuvilakku-wrap::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.65);
+  background: radial-gradient(circle, rgba(255, 224, 130, 0.78) 0%, rgba(246, 185, 59, 0.25) 55%, transparent 75%);
 }
 
-.k-flame.f2 { animation-delay: 0.2s; }
-.k-flame.f3 { animation-delay: 0.4s; }
-.k-flame.f4 { animation-delay: 0.15s; }
-.k-flame.f5 { animation-delay: 0.35s; }
+.lamp-sprite {
+  position: relative;
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+  transition: filter 0.5s ease;
+}
 
-.deepam-stage.lit .k-flame {
-  filter: drop-shadow(0 0 6px #ffe082);
+.deepam-stage.lit .lamp-sprite {
+  filter: drop-shadow(0 0 18px rgba(255, 213, 79, 0.72));
 }
 
 .countdown-grid {
@@ -838,7 +812,7 @@ body[data-lang="te"] .creative-headline { font-family: "Noto Serif Telugu", seri
 .compact-btn { padding: 8px 18px; font-size: 0.82rem; }
 
 /* ======================================
-   Slide 3: Father Walks In Greeting Guests
+   Slide 3: Father Glides Right-to-Left Greeting Guests
    ====================================== */
 .welcome-stage {
   height: 142px;
@@ -869,59 +843,45 @@ body[data-lang="te"] .creative-headline { font-family: "Noto Serif Telugu", seri
 .father-mover {
   position: absolute;
   bottom: 2px;
-  right: 50%;
+  right: -70px;
   height: 130px;
-  transform: translateX(220px);
   opacity: 0;
 }
 
 .slide.active .father-mover {
-  animation: fatherWalkIn 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.slide.active .father-sprite {
-  animation: walkBob 0.55s ease-in-out 3, namasteBow 3.6s ease-in-out 2s infinite;
+  animation: fatherWalkIn 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 @keyframes fatherWalkIn {
-  0% { transform: translateX(230px); opacity: 0; }
-  20% { opacity: 1; }
-  100% { transform: translateX(118px); opacity: 1; }
-}
-
-@keyframes namasteBow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  45%, 55% { transform: translateY(2px) rotate(-2deg); }
+  0% { right: -70px; opacity: 0; }
+  12% { opacity: 1; }
+  100% { right: calc(50% - 140px); opacity: 1; }
 }
 
 .floating-speech {
   position: absolute;
-  left: 14px;
-  top: 46%;
-  transform: translateY(-50%) scale(0.85);
-  max-width: 52%;
+  left: 16px;
+  top: 52%;
+  transform: translateY(-50%) scale(0.92);
+  max-width: 56%;
   background: #fff;
   color: var(--primary);
   border: 1.5px solid var(--gold);
   border-radius: 16px;
-  padding: 8px 12px;
+  padding: 9px 13px;
   font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1.35;
   box-shadow: 0 8px 18px rgba(168, 90, 36, 0.14);
   opacity: 0;
 }
 
 .slide.active .floating-speech {
-  animation: speechPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards, floatBubble 3s ease-in-out 2s infinite;
+  animation: speechPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
 }
 
 @keyframes speechPop {
   to { opacity: 1; transform: translateY(-50%) scale(1); }
-}
-
-@keyframes floatBubble {
-  0%, 100% { transform: translateY(-50%); }
-  50% { transform: translateY(calc(-50% - 4px)); }
 }
 
 .section-title {
@@ -1133,21 +1093,25 @@ body[data-lang="te"] .creative-headline { font-family: "Noto Serif Telugu", seri
 
 .kalasham-center {
   position: relative;
-  margin: 28px auto 0;
-  width: 94px;
-  height: 94px;
+  margin: 22px auto 0;
+  width: 118px;
+  height: 106px;
   z-index: 2;
-  animation: floatSeal 3.2s ease-in-out infinite;
-  transition: transform 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.5s ease;
+}
+
+.kalash-sprite {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
 }
 
 .blessings-stage.celebrate .kalasham-center {
-  filter: drop-shadow(0 0 14px rgba(240, 201, 117, 0.75));
-}
-
-@keyframes floatSeal {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  filter: drop-shadow(0 0 16px rgba(240, 201, 117, 0.85));
 }
 
 .finale-mover {
@@ -1169,11 +1133,11 @@ body[data-lang="te"] .creative-headline { font-family: "Noto Serif Telugu", seri
 }
 
 .slide.active .finale-mother-mover {
-  animation: enterLeftMover 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  animation: enterLeftMover 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s forwards;
 }
 
 .slide.active .finale-father-mover {
-  animation: enterRightMover 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+  animation: enterRightMover 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s forwards;
 }
 
 @keyframes enterLeftMover {
@@ -1192,14 +1156,6 @@ body[data-lang="te"] .creative-headline { font-family: "Noto Serif Telugu", seri
   width: auto;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
   transition: filter 0.45s ease;
-}
-
-.slide.active .mother-idle {
-  animation: gentleIdle 3.2s ease-in-out 1.3s infinite;
-}
-
-.slide.active .father-idle {
-  animation: namasteBow 3.4s ease-in-out 1.4s infinite;
 }
 
 .blessings-stage.celebrate .finale-sprite {
@@ -1406,21 +1362,22 @@ body[data-lang="te"] .creative-headline { font-family: "Noto Serif Telugu", seri
   .card { padding: 15px 12px; }
   .hero-house-frame { max-width: 185px; }
   .deepam-stage { height: 136px; }
-  .mother-mover { height: 128px; }
+  .mother-mover { height: 126px; }
   @keyframes motherWalkIn {
-    0% { transform: translateX(-180px); opacity: 0; }
-    20% { opacity: 1; }
-    100% { transform: translateX(-82px); opacity: 1; }
+    0% { left: -70px; opacity: 0; }
+    12% { opacity: 1; }
+    100% { left: calc(50% - 88px); opacity: 1; }
   }
-  .kuthuvilakku-wrap { transform: translateX(12px) scale(0.88); transform-origin: bottom center; }
+  .kuthuvilakku-wrap { left: calc(50% + 22px); height: 116px; }
   .welcome-stage { height: 126px; }
   .father-mover { height: 118px; }
   @keyframes fatherWalkIn {
-    0% { transform: translateX(180px); opacity: 0; }
-    20% { opacity: 1; }
-    100% { transform: translateX(98px); opacity: 1; }
+    0% { right: -60px; opacity: 0; }
+    12% { opacity: 1; }
+    100% { right: 14px; opacity: 1; }
   }
-  .floating-speech { max-width: 50%; font-size: 0.74rem; padding: 6px 10px; left: 10px; }
+  .floating-speech { max-width: 56%; font-size: 0.74rem; padding: 7px 10px; left: 10px; }
+  .kalasham-center { width: 102px; height: 92px; margin-top: 24px; }
   .journey-stage { height: 182px; }
   .stage-house-cutout { height: 148px; right: 10px; }
   .gps-drop-pin { right: 62px; }
